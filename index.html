@@ -209,13 +209,14 @@
   .measure .m span { color: var(--text-2); font-size: .9rem; }
 
   /* Precios */
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2rem; }
-  @media (max-width: 820px){ .plans { grid-template-columns: 1fr; } }
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 2rem; }
+  @media (max-width: 960px){ .plans { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px){ .plans { grid-template-columns: 1fr; } }
   .plan { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 1.7rem; display: flex; flex-direction: column; transition: opacity .8s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease); }
   .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
   .plan.feat { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 0 4px rgba(143,187,212,.1); }
   .plan h3 { font-size: 1.15rem; margin-bottom: .2rem; }
-  .plan .price { font-size: 2.1rem; font-weight: 800; color: var(--text); margin: .5rem 0 .1rem; letter-spacing: -0.03em; }
+  .plan .price { font-size: clamp(1.65rem, 2.3vw, 2.1rem); font-weight: 800; color: var(--text); margin: .5rem 0 .1rem; letter-spacing: -0.03em; }
   .plan .price small { font-size: .85rem; color: var(--text-2); font-weight: 500; }
   .plan .desc { color: var(--text-2); font-size: .95rem; margin: .4rem 0 1.4rem; }
   .plan .btn { margin-top: auto; justify-content: center; }
@@ -522,6 +523,12 @@
         <h3>Intervención breve</h3>
         <div class="price">8 sesiones <small>· con medición</small></div>
         <p class="desc">Proceso estructurado con instrumentos de resultado. Valor del paquete a definir contigo.</p>
+        <a href="#agendar" class="btn btn-outline">Consultar</a>
+      </div>
+      <div class="plan">
+        <h3>Evaluación neuropsicológica</h3>
+        <div class="price">$140.000 <small>· 5 sesiones</small></div>
+        <p class="desc">Diagnóstico especializado de neurodivergencia, con evaluación e informe. Proceso de 5 sesiones.</p>
         <a href="#agendar" class="btn btn-outline">Consultar</a>
       </div>
     </div>
