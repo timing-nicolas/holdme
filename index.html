@@ -87,8 +87,8 @@
   .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 1rem; }
   .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; color: var(--text); letter-spacing: -0.02em; }
   .brand svg { width: 30px; height: 30px; flex: none; }
-  nav.links { display: flex; gap: 1.6rem; align-items: center; }
-  nav.links a { font-weight: 500; font-size: .9rem; color: var(--text); }
+  nav.links { display: flex; gap: 1.2rem; align-items: center; }
+  nav.links a { font-weight: 500; font-size: .88rem; color: var(--text); white-space: nowrap; }
   nav.links a:not(.btn) { position: relative; }
   nav.links a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px; background: var(--accent); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .32s var(--ease); }
   nav.links a:not(.btn):hover { color: var(--accent); text-decoration: none; }
@@ -257,6 +257,42 @@
   footer.site p { margin: 0 0 .55rem; }
   .foot-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 2.5rem; padding-top: 1.4rem; font-size: .8rem; color: #7E94A0; }
 
+  /* Autoevaluación DASS-21 */
+  .quiz-card { max-width: 760px; margin: 2rem auto 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
+  .quiz-scale { font-size: .85rem; color: var(--text-2); margin: 0 0 1.2rem; text-align: center; line-height: 1.5; }
+  .quiz-scale strong, .quiz-scale b { color: var(--text); }
+  .q { padding: 1.1rem 0; border-top: 1px solid var(--border); }
+  .q:first-child { border-top: 0; padding-top: .2rem; }
+  .q-text { margin: 0 0 .7rem; font-weight: 500; color: var(--text); font-size: 1rem; }
+  .q-num { color: var(--accent); font-weight: 700; margin-right: .35rem; }
+  .q-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .q-opts label { position: relative; display: block; }
+  .q-opts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .q-opts span { display: block; text-align: center; padding: .55rem .3rem; border: 1px solid var(--border); border-radius: 10px; font-size: .85rem; color: var(--text-2); transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); cursor: pointer; }
+  .q-opts label:hover span { border-color: rgba(255,255,255,.3); color: var(--text); }
+  .q-opts input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .q-opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .quiz-actions { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.6rem; flex-wrap: wrap; }
+  .quiz-actions .muted { font-size: .88rem; }
+  .quiz-err { color: #E0975A; font-size: .9rem; margin: .8rem 0 0; display: none; }
+
+  .quiz-results { max-width: 760px; margin: 2rem auto 0; background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.6rem, 3.5vw, 2.4rem); }
+  .res-head h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: .4rem; }
+  .res-head p { color: var(--text-2); margin: 0; }
+  .res-rows { display: grid; gap: 1.1rem; margin: 1.7rem 0 .4rem; }
+  .res-row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .45rem; }
+  .res-row .nm { font-weight: 600; color: var(--text); }
+  .res-row .sev { font-size: .9rem; font-weight: 700; white-space: nowrap; }
+  .res-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .res-bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .9s var(--ease); }
+  .crisis { border: 1.5px solid #D15A45; background: rgba(209,90,69,.12); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 1.5rem 0; color: var(--text); font-size: .97rem; }
+  .crisis strong { color: #F2C8BE; }
+  .res-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+  .res-note { font-size: .8rem; color: var(--text-2); margin: 1.3rem 0 0; }
+  .quiz-reset { background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; font-family: var(--f); font-size: .92rem; padding: .5rem; }
+  .quiz-reset:hover { text-decoration: underline; }
+  @media (max-width: 520px){ .q-opts span { font-size: .78rem; padding: .5rem .2rem; } }
+
   /* CTA flotante: agendar en cualquier scroll */
   .float-cta { position: fixed; right: 18px; bottom: 18px; z-index: 80; box-shadow: var(--shadow); }
 
@@ -280,8 +316,9 @@
       Timing
     </div>
     <nav class="links">
-      <a href="#atencion">Atención online</a>
+      <a href="#atencion">Atención</a>
       <a href="#quien">Quién te atiende</a>
+      <a href="#test">Autoevaluación</a>
       <a href="#precios">Precios</a>
       <a href="#faq">Preguntas</a>
       <a href="#agendar" class="btn btn-solid btn-sm">Agendar una hora</a>
@@ -419,6 +456,27 @@
       <div class="m"><b>8 sesiones</b><span>Protocolo breve estructurado con medición.</span></div>
       <div class="m"><b>CIE-11</b><span>Codificación diagnóstica estándar.</span></div>
     </div>
+  </div>
+</section>
+
+<!-- Autoevaluación DASS-21 (enganche) -->
+<section id="test">
+  <div class="wrap center">
+    <span class="kicker">Autoevaluación · gratis y anónima</span>
+    <h2 class="title">¿Cómo has estado esta última semana?</h2>
+    <p class="big">Responde el DASS-21, el mismo cuestionario validado que uso en consulta para estimar niveles de depresión, ansiedad y estrés. Toma unos 3 minutos y se calcula en tu navegador. No es un diagnóstico: es un punto de partida.</p>
+  </div>
+  <div class="wrap">
+    <div class="quiz-card" id="dassCard">
+      <p class="quiz-scale">Pensando en la <strong>última semana</strong>, marca cuánto se aplicó a ti cada frase.<br><b>No</b> · <b>Un poco</b> · <b>Bastante</b> · <b>Mucho</b></p>
+      <div id="dassForm"></div>
+      <p class="quiz-err" id="dassErr"></p>
+      <div class="quiz-actions">
+        <button type="button" id="dassSubmit" class="btn btn-solid">Ver mis resultados</button>
+        <span class="muted" id="dassProgress">0 / 21 respondidas</span>
+      </div>
+    </div>
+    <div class="quiz-results" id="dassResults" hidden></div>
   </div>
 </section>
 
@@ -563,6 +621,137 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     items.forEach(function(el){ io.observe(el); });
+  })();
+
+  // --- Autoevaluación DASS-21 (se calcula en el navegador; nada se envía) ---
+  (function(){
+    var form = document.getElementById('dassForm');
+    if (!form) return;
+    var items = [
+      {t:"Me costó mucho relajarme", s:"S"},
+      {t:"Me di cuenta de que tenía la boca seca", s:"A"},
+      {t:"No podía sentir ninguna emoción positiva", s:"D"},
+      {t:"Se me hizo difícil respirar (por ejemplo, respiración acelerada o falta de aire sin esfuerzo físico)", s:"A"},
+      {t:"Se me hizo difícil tomar la iniciativa para hacer cosas", s:"D"},
+      {t:"Reaccioné de forma exagerada ante las situaciones", s:"S"},
+      {t:"Sentí temblores (por ejemplo, en las manos)", s:"A"},
+      {t:"Sentí que estaba usando mucha energía nerviosa", s:"S"},
+      {t:"Me preocupó pasar por situaciones en las que pudiera entrar en pánico o hacer el ridículo", s:"A"},
+      {t:"Sentí que no tenía nada que esperar del futuro", s:"D"},
+      {t:"Me noté inquieto/a o agitado/a", s:"S"},
+      {t:"Se me hizo difícil relajarme", s:"S"},
+      {t:"Me sentí decaído/a y triste", s:"D"},
+      {t:"Fui intolerante con cualquier cosa que me impidiera seguir con lo que hacía", s:"S"},
+      {t:"Sentí que estaba a punto de entrar en pánico", s:"A"},
+      {t:"No fui capaz de entusiasmarme con nada", s:"D"},
+      {t:"Sentí que valía poco como persona", s:"D"},
+      {t:"Me sentí muy irritable", s:"S"},
+      {t:"Sentí los latidos de mi corazón sin haber hecho esfuerzo físico (palpitaciones)", s:"A"},
+      {t:"Sentí miedo sin una buena razón", s:"A"},
+      {t:"Sentí que la vida no tenía sentido", s:"D"}
+    ];
+    var opts = ["No","Un poco","Bastante","Mucho"];
+    var total = items.length;
+    var html = "";
+    items.forEach(function(it, i){
+      var n = i + 1;
+      html += '<div class="q"><p class="q-text"><span class="q-num">'+n+'.</span>'+it.t+'</p><div class="q-opts" role="radiogroup" aria-label="Pregunta '+n+'">';
+      for (var v = 0; v < 4; v++){
+        html += '<label><input type="radio" name="q'+n+'" value="'+v+'"><span>'+opts[v]+'</span></label>';
+      }
+      html += '</div></div>';
+    });
+    form.innerHTML = html;
+
+    var progress = document.getElementById('dassProgress');
+    var err = document.getElementById('dassErr');
+    function answered(){ return form.querySelectorAll('input:checked').length; }
+    form.addEventListener('change', function(){
+      var a = answered();
+      progress.textContent = a + ' / ' + total + ' respondidas';
+      if (a === total && err) err.style.display = 'none';
+    });
+
+    var cut = {
+      D: [[9,"Normal"],[13,"Leve"],[20,"Moderado"],[27,"Severo"],[999,"Extremadamente severo"]],
+      A: [[7,"Normal"],[9,"Leve"],[14,"Moderado"],[19,"Severo"],[999,"Extremadamente severo"]],
+      S: [[14,"Normal"],[18,"Leve"],[25,"Moderado"],[33,"Severo"],[999,"Extremadamente severo"]]
+    };
+    var colors = ["#3FA47E","#8FBBD4","#E0B457","#E08A4E","#D15A45"];
+    var names = { D:"Depresión", A:"Ansiedad", S:"Estrés" };
+    function sev(scale, score){
+      var c = cut[scale];
+      for (var i = 0; i < c.length; i++){ if (score <= c[i][0]) return { label:c[i][1], rank:i }; }
+      return { label:c[4][1], rank:4 };
+    }
+
+    document.getElementById('dassSubmit').addEventListener('click', function(){
+      if (answered() < total){
+        if (err){ err.style.display = 'block'; err.textContent = 'Te faltan ' + (total - answered()) + ' respuestas para ver un resultado completo.'; }
+        for (var n = 1; n <= total; n++){
+          if (!form.querySelector('input[name="q'+n+'"]:checked')){ form.querySelectorAll('.q')[n-1].scrollIntoView({ block:'center' }); break; }
+        }
+        return;
+      }
+      var sum = { D:0, A:0, S:0 }, it10 = 0, it21 = 0;
+      items.forEach(function(it, i){
+        var n = i + 1;
+        var val = parseInt(form.querySelector('input[name="q'+n+'"]:checked').value, 10);
+        sum[it.s] += val;
+        if (n === 10) it10 = val;
+        if (n === 21) it21 = val;
+      });
+      // En el DASS-21 cada subescala se multiplica por 2
+      var score = { D:sum.D*2, A:sum.A*2, S:sum.S*2 };
+      var sD = sev('D', score.D), sA = sev('A', score.A), sS = sev('S', score.S);
+      var maxRank = Math.max(sD.rank, sA.rank, sS.rank);
+      var crisis = maxRank >= 3 || it10 >= 2 || it21 >= 2;
+
+      var rows = [['D',sD],['A',sA],['S',sS]].map(function(r){
+        var k = r[0], sv = r[1];
+        var pct = Math.min(100, Math.round(score[k] / 42 * 100));
+        return '<div class="res-row"><div class="top"><span class="nm">'+names[k]+'</span>'+
+               '<span class="sev" style="color:'+colors[sv.rank]+'">'+sv.label+' · '+score[k]+'</span></div>'+
+               '<div class="res-bar"><i data-w="'+pct+'" style="background:'+colors[sv.rank]+'"></i></div></div>';
+      }).join('');
+
+      var head, lead;
+      if (crisis){
+        head = "Conviene mirar esto con alguien, pronto.";
+        lead = "Tus respuestas apuntan a un malestar importante esta última semana. Un cuestionario no es un diagnóstico, pero sí una señal clara para no dejarlo pasar.";
+      } else if (maxRank >= 1){
+        head = "Hay señales que vale la pena conversar.";
+        lead = "Tus respuestas muestran algún nivel de malestar. No define quién eres ni es un diagnóstico, pero es un buen punto de partida para trabajarlo con alguien.";
+      } else {
+        head = "No se ven señales marcadas esta semana.";
+        lead = "Tus respuestas no muestran un malestar significativo ahora. Si aun así algo te da vueltas, conversarlo temprano ayuda.";
+      }
+
+      var crisisBox = crisis ? '<div class="crisis"><strong>Si estás en riesgo o sientes que no puedes más, no esperes.</strong> Llama a <strong>SAMU 131</strong> o a <strong>Salud Responde 600 360 7777</strong> (gratis, 24 horas). Y si quieres, agenda una hora para hablarlo.</div>' : '';
+
+      var out = '<div class="res-head"><h3>'+head+'</h3><p>'+lead+'</p></div>'+
+        '<div class="res-rows">'+rows+'</div>'+ crisisBox +
+        '<div class="res-cta"><a href="#agendar" class="btn btn-solid">Agendar primera conversación (gratis)</a>'+
+        '<button type="button" class="quiz-reset" id="dassReset">Volver a responder</button></div>'+
+        '<p class="res-note">DASS-21 (Lovibond &amp; Lovibond, 1995). Es un instrumento de tamizaje, no un diagnóstico. El resultado se calcula en tu navegador y no se guarda ni se envía a ningún lado.</p>';
+
+      var res = document.getElementById('dassResults');
+      res.innerHTML = out;
+      res.hidden = false;
+      document.getElementById('dassCard').hidden = true;
+      res.scrollIntoView({ block:'start' });
+      requestAnimationFrame(function(){
+        res.querySelectorAll('.res-bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      });
+      document.getElementById('dassReset').addEventListener('click', function(){
+        form.querySelectorAll('input:checked').forEach(function(x){ x.checked = false; });
+        progress.textContent = '0 / ' + total + ' respondidas';
+        res.hidden = true; res.innerHTML = '';
+        var card = document.getElementById('dassCard');
+        card.hidden = false;
+        card.scrollIntoView({ block:'start' });
+      });
+    });
   })();
 </script>
 </body>
