@@ -271,7 +271,8 @@
   .ret-price small { color: var(--text-2); font-size: .85rem; font-weight: 500; }
   .ret-side .btn { width: 100%; justify-content: center; }
   @media (min-width: 761px){ .ret-side .btn { width: auto; } }
-  .ret-note { font-size: .8rem; color: var(--text-2); }
+  .ret-pack { font-size: .92rem; font-weight: 600; color: var(--accent); }
+  .ret-fine { font-size: .76rem; line-height: 1.5; color: var(--text-2); opacity: .85; margin: .95rem 0 0; max-width: 54ch; }
 
   /* Autoevaluación DASS-21 */
   .quiz-card { max-width: 760px; margin: 2rem auto 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
@@ -525,17 +526,18 @@
       </div>
     </div>
 
-    <!-- Enganche: quienes retoman pagan la mitad y tienen hora prioritaria -->
+    <!-- Enganche: quienes retoman, $10.000 la sesión dentro del pack mensual de 3 -->
     <div class="returning">
       <div class="ret-main">
-        <span class="ret-badge">−50% · para quienes vuelven</span>
-        <h3>Si ya te atendiste conmigo, retomar cuesta la mitad</h3>
-        <p>Hora prioritaria en la agenda y continuidad de tu proceso: seguimos donde lo dejamos, con tu historia y tus mediciones. El mismo cuidado, a mitad de valor.</p>
+        <span class="ret-badge">Para quienes vuelven</span>
+        <h3>Si ya te atendiste conmigo, retomar cuesta tan solo $10.000 la sesión</h3>
+        <p>Hora prioritaria en la agenda y continuidad de tu proceso: seguimos donde lo dejamos, con tu historia y tus mediciones.</p>
+        <p class="ret-fine">Precio por sesión dentro del pack mensual de 3 sesiones ($30.000 en total). Las agendas cuando quieras, sin vencimiento. Válido para personas que ya tuvieron sesiones conmigo.</p>
       </div>
       <div class="ret-side">
-        <div class="ret-price"><s>$35.000</s><b>$17.500</b><small>CLP · 50 min</small></div>
+        <div class="ret-price"><s>$35.000</s><b>$10.000</b><small>por sesión</small></div>
+        <span class="ret-pack">$30.000 el pack de 3</span>
         <a href="#agendar" class="btn btn-solid">Retomar mi proceso</a>
-        <span class="ret-note">Para personas que ya tuvieron sesiones conmigo.</span>
       </div>
     </div>
   </div>
