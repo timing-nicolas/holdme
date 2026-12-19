@@ -2,261 +2,556 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Holdme — Plataforma de detección, alerta y prevención de riesgo suicida en trabajadores chilenos.">
-<title>Holdme.cl — Protege a tu equipo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timing</title>
+<meta name="claude:search" content="Sitio de Timing, centro de atención psicológica clínica online para adultos en Chile, con el psicólogo clínico Nicolás Castro. Diseño inspirado en Apple: hero centrado de titular grande, botones pill, grilla bento, mucho aire. Paleta azul tinta y celeste sobre marfil, tipografía neutra, tono serio y cercano. Muestra credenciales, más de 2.000 atenciones por telemedicina, cómo funciona la sesión, que la terapia se mide (ORS, DASS-21), precios con cifra, preguntas frecuentes, un bloque de urgencias y un paso para agendar. Prototipo para llevar a producción.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:#000;color:#f5f5f7;overflow-x:hidden}
+  /* ---- Timing · paleta azul tinta + celeste · aire tipo Apple ----
+     Inter (grotesca humanista). Hero centrado, titular grande, botones pill,
+     grilla bento, secciones con mucho aire. Azul tinta es insignia y acento;
+     celeste trabaja como bloque grande y sobre el azul. */
+  :root {
+    --sand:       #F1EDE4;  /* marfil · fondo principal */
+    --sand-2:     #E8E6DD;  /* fondo secundario / tarjetas */
+    --dune:       #CDD5D8;  /* bordes, separadores (nunca lleva texto) */
+    --stone:      #44565F;  /* gris frío · texto secundario */
+    --basalt:     #282D30;  /* carbón · tinta sobre claro */
+    --terra:      #193B50;  /* azul tinta · insignia y acento */
+    --terra-lite: #8FBBD4;  /* celeste señal · acento sobre azul */
 
-/* NAV */
-nav{display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:52px;background:rgba(0,0,0,0.92);border-bottom:0.5px solid rgba(255,255,255,0.08);position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.logo{font-size:18px;font-weight:300;letter-spacing:-0.8px;color:#f5f5f7}
-.logo em{color:#378ADD;font-style:normal}
-.nav-links{display:flex;gap:1.75rem;font-size:12px;font-weight:300;color:rgba(255,255,255,0.5)}
-.nav-cta{background:#378ADD;color:#fff;border:none;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:400;cursor:pointer;white-space:nowrap}
+    --f: "Inter", system-ui, -apple-system, sans-serif;
+    --wrap: 1040px;
+    --radius: 14px;
+    --radius-lg: 24px;
+    --shadow: 0 14px 36px rgba(25,59,80,.10);
+    --shadow-lg: 0 30px 70px rgba(25,59,80,.18);
+    --shadow-hover: 0 22px 50px rgba(25,59,80,.16);
+    /* curva de Apple: arranca rápido, frena suave */
+    --ease: cubic-bezier(.22,1,.36,1);
+    color-scheme: light;
+  }
 
-/* HERO */
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 5rem;background:#000;position:relative;overflow:hidden}
-.hero-glow{position:absolute;width:min(700px,100vw);height:500px;background:radial-gradient(ellipse,rgba(55,138,221,0.1) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.eyebrow{font-size:11px;font-weight:400;color:#378ADD;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem}
-.hero h1{font-size:clamp(36px,8vw,64px);font-weight:200;line-height:1.05;letter-spacing:clamp(-1.5px,-0.04em,-3px);color:#f5f5f7;max-width:680px;margin-bottom:1.5rem}
-.hero h1 em{font-style:normal;color:#378ADD}
-.hero-sub{font-size:clamp(15px,2.5vw,18px);font-weight:300;color:rgba(255,255,255,0.45);max-width:440px;line-height:1.65;margin-bottom:2.5rem}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-blue{background:#378ADD;color:#fff;border:none;padding:13px 28px;border-radius:24px;font-size:14px;font-weight:400;cursor:pointer;font-family:inherit;white-space:nowrap}
-.btn-ghost{background:transparent;color:#378ADD;border:0.5px solid rgba(55,138,221,0.35);padding:13px 28px;border-radius:24px;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.hero-scroll{margin-top:4rem;font-size:11px;font-weight:300;color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--f);
+    color: var(--basalt);
+    background: var(--sand);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-weight: 700; color: var(--basalt); margin: 0 0 .5em; line-height: 1.08; text-wrap: balance; letter-spacing: -0.03em; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--terra); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .muted { color: var(--stone); }
+  .big { font-size: clamp(1.1rem, 2.1vw, 1.3rem); color: var(--stone); max-width: 60ch; }
 
-/* BAND */
-.band{background:#000;padding:5rem 1.5rem;text-align:center;border-top:0.5px solid rgba(255,255,255,0.06)}
-.band h2{font-size:clamp(26px,5vw,44px);font-weight:200;letter-spacing:clamp(-1px,-0.04em,-2px);color:#f5f5f7;max-width:560px;margin:0 auto 1rem;line-height:1.1}
-.band .sub{font-size:clamp(14px,2vw,17px);font-weight:300;color:rgba(255,255,255,0.4);max-width:400px;margin:0 auto 3rem;line-height:1.65}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;max-width:580px;margin:0 auto}
-.stat-cell{background:#0a0a0a;padding:2rem 0.75rem;text-align:center}
-.stat-n{font-size:clamp(26px,5vw,42px);font-weight:200;color:#f5f5f7;letter-spacing:-2px;line-height:1}
-.stat-n em{color:#378ADD;font-style:normal}
-.stat-l{font-size:11px;font-weight:300;color:rgba(255,255,255,0.35);margin-top:8px;line-height:1.5}
+  /* Botones pill (estilo Apple) */
+  .btn { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--f); font-weight: 600; font-size: 1.02rem; padding: .85rem 1.7rem; border-radius: 980px; cursor: pointer; border: 1.5px solid transparent; text-decoration: none; transition: background .15s, color .15s, border-color .15s, transform .15s; }
+  .btn:hover { text-decoration: none; }
+  .btn:active { transform: scale(.98); }
+  .btn-solid { background: var(--terra); color: var(--sand); }
+  .btn-solid:hover { background: #122E3F; color: var(--sand); }
+  .btn-outline { background: transparent; border-color: var(--dune); color: var(--basalt); }
+  .btn-outline:hover { border-color: var(--basalt); }
+  .btn-sm { padding: .5rem 1.2rem; font-size: .92rem; }
+  /* Enlace con chevron (secundario del hero, estilo Apple) */
+  .link-arrow { font-weight: 600; font-size: 1.02rem; color: var(--terra); display: inline-flex; align-items: center; gap: .15rem; }
+  .link-arrow:hover { text-decoration: none; }
+  .link-arrow::after { content: "›"; font-size: 1.3em; line-height: 1; transform: translateY(-1px); transition: transform .15s; }
+  .link-arrow:hover::after { transform: translate(3px,-1px); }
 
-/* FEATURES */
-.cards-section{background:#000;padding:5rem 1.5rem;border-top:0.5px solid rgba(255,255,255,0.06)}
-.section-head{text-align:center;margin-bottom:3rem}
-.section-head h2{font-size:clamp(26px,5vw,44px);font-weight:200;letter-spacing:clamp(-1px,-0.04em,-2px);color:#f5f5f7;line-height:1.1;margin-bottom:0.75rem}
-.section-head .sub{font-size:clamp(14px,2vw,17px);font-weight:300;color:rgba(255,255,255,0.4);line-height:1.65;max-width:420px;margin:0 auto}
-.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px;max-width:780px;margin:0 auto}
-.card{background:#0d0d0d;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;padding:1.5rem}
-.card-icon{width:42px;height:42px;background:rgba(55,138,221,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#378ADD;margin-bottom:1.25rem}
-.card h3{font-size:15px;font-weight:400;color:#f5f5f7;margin-bottom:6px;letter-spacing:-0.2px}
-.card p{font-size:13px;font-weight:300;color:rgba(255,255,255,0.38);line-height:1.6}
+  /* Header */
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(241,237,228,.82); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(205,213,216,.6); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; color: var(--basalt); letter-spacing: -0.02em; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  nav.links { display: flex; gap: 1.6rem; align-items: center; }
+  nav.links a { font-weight: 500; font-size: .9rem; color: var(--basalt); }
+  nav.links a:not(.btn) { position: relative; }
+  nav.links a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px; background: var(--terra); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .32s var(--ease); }
+  nav.links a:not(.btn):hover { color: var(--terra); text-decoration: none; }
+  nav.links a:not(.btn):hover::after { transform: scaleX(1); }
+  .menu-btn { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .menu-btn span { display: block; width: 24px; height: 2px; background: var(--basalt); margin: 5px 0; border-radius: 2px; }
 
-/* HOW */
-.how-section{background:#050505;padding:5rem 1.5rem;border-top:0.5px solid rgba(255,255,255,0.06)}
-.how-inner{max-width:580px;margin:0 auto}
-.how-head{text-align:center;margin-bottom:3.5rem}
-.how-head h2{font-size:clamp(26px,5vw,44px);font-weight:200;letter-spacing:clamp(-1px,-0.04em,-2px);color:#f5f5f7;line-height:1.1}
-.steps-col{display:flex;flex-direction:column}
-.step-row{display:flex;gap:1.5rem;padding:2rem 0;border-bottom:0.5px solid rgba(255,255,255,0.05)}
-.step-row:last-child{border-bottom:none}
-.step-num-big{font-size:clamp(36px,6vw,56px);font-weight:200;color:rgba(55,138,221,0.18);letter-spacing:-3px;min-width:52px;line-height:1;flex-shrink:0}
-.step-content h3{font-size:clamp(16px,3vw,20px);font-weight:300;color:#f5f5f7;margin-bottom:8px;letter-spacing:-0.4px}
-.step-content p{font-size:clamp(13px,2vw,15px);font-weight:300;color:rgba(255,255,255,0.38);line-height:1.7}
+  /* Hero centrado (banner estilo Apple) */
+  .hero { position: relative; padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); text-align: center; }
+  .hero::before { content: ""; position: absolute; top: -140px; left: 50%; transform: translateX(-50%); width: 120%; max-width: 1400px; height: 620px; background: radial-gradient(52% 58% at 50% 0%, rgba(143,187,212,.42), rgba(143,187,212,.12) 55%, rgba(143,187,212,0) 75%); pointer-events: none; z-index: 0; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .eyebrow { display: inline-block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; color: var(--terra); margin-bottom: 1.1rem; }
+  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.2rem); font-weight: 800; max-width: 18ch; margin: 0 auto .5rem; }
+  .hero .sub { font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--stone); max-width: 40ch; margin: 1.1rem auto 1.9rem; }
+  .hero-actions { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+  .hero .free { display: block; font-size: .92rem; color: var(--stone); font-weight: 500; margin-top: 1.1rem; }
 
-/* QUOTE */
-.quote-section{background:#000;padding:6rem 1.5rem;border-top:0.5px solid rgba(255,255,255,0.06);text-align:center}
-.quote-inner{max-width:520px;margin:0 auto}
-.quote-text{font-size:clamp(18px,3.5vw,26px);font-weight:200;color:#f5f5f7;line-height:1.4;letter-spacing:-0.5px;margin-bottom:1.75rem;font-style:italic}
-.quote-attr{font-size:12px;font-weight:300;color:rgba(255,255,255,0.3);letter-spacing:0.5px}
-.quote-attr strong{color:rgba(255,255,255,0.55);font-weight:400}
+  /* Tarjeta ilustrativa de videollamada (reemplaza la "foto de producto") */
+  .hero-visual { max-width: 760px; margin: clamp(2.5rem, 5vw, 3.6rem) auto 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--dune); background: #fff; transition: opacity 1s var(--ease), transform .7s var(--ease), box-shadow .7s var(--ease); }
+  .hero-visual:hover { transform: translateY(-5px); box-shadow: 0 40px 80px rgba(25,59,80,.22); }
+  .hv-screen { position: relative; aspect-ratio: 16/9; background:
+      radial-gradient(90% 120% at 15% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%),
+      radial-gradient(80% 90% at 85% 90%, rgba(25,59,80,.18), rgba(25,59,80,0) 55%),
+      linear-gradient(155deg, #D6E6EE 0%, #9EC3D9 55%, #7FB1CE 100%);
+    display: grid; place-items: center; }
+  .hv-avatar { position: relative; animation: floaty 6s var(--ease) infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .hv-avatar { width: clamp(80px, 14vw, 116px); height: clamp(80px, 14vw, 116px); border-radius: 50%; background: var(--sand); display: grid; place-items: center; box-shadow: 0 12px 30px rgba(25,59,80,.25); }
+  .hv-avatar svg { width: 56%; height: 56%; }
+  .hv-badge { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,.9); backdrop-filter: blur(6px); font-size: .74rem; font-weight: 600; color: var(--terra); padding: .32rem .75rem; border-radius: 999px; display: inline-flex; gap: .45rem; align-items: center; }
+  .hv-dot { width: 7px; height: 7px; border-radius: 50%; background: #2E9E6B; box-shadow: 0 0 0 3px rgba(46,158,107,.22); }
+  .hv-self { position: absolute; right: 16px; bottom: 16px; width: clamp(64px, 12vw, 92px); aspect-ratio: 3/4; border-radius: 12px; background: linear-gradient(160deg, #E8E6DD, #CDD5D8); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 6px 16px rgba(25,59,80,.2); display: grid; place-items: center; }
+  .hv-self svg { width: 42%; opacity: .5; }
+  .hv-bar { display: flex; gap: .7rem; justify-content: center; align-items: center; padding: .95rem; background: #fff; }
+  .hv-ctrl { width: 40px; height: 40px; border-radius: 50%; background: var(--sand-2); display: grid; place-items: center; }
+  .hv-ctrl svg { width: 18px; height: 18px; color: var(--stone); }
+  .hv-ctrl.end { background: #C8503C; }
+  .hv-ctrl.end svg { color: #fff; }
 
-/* PLANS */
-.plans-section{background:#050505;padding:5rem 1.5rem;border-top:0.5px solid rgba(255,255,255,0.06)}
-.plans-inner{max-width:780px;margin:0 auto;text-align:center}
-.plans-inner h2{font-size:clamp(26px,5vw,44px);font-weight:200;letter-spacing:clamp(-1px,-0.04em,-2px);color:#f5f5f7;margin-bottom:0.75rem;line-height:1.1}
-.plans-inner .sub{font-size:clamp(14px,2vw,17px);font-weight:300;color:rgba(255,255,255,0.38);margin-bottom:3rem}
-.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;text-align:left}
-.plan{background:#0d0d0d;border:0.5px solid rgba(255,255,255,0.07);border-radius:16px;padding:1.5rem}
-.plan.star{border:1px solid rgba(55,138,221,0.4);background:#08121d}
-.plan-label{font-size:11px;background:rgba(55,138,221,0.12);color:#378ADD;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:1.25rem}
-.plan h3{font-size:17px;font-weight:300;color:#f5f5f7;margin-bottom:4px;letter-spacing:-0.4px}
-.plan-price{font-size:22px;font-weight:200;color:#f5f5f7;margin:10px 0 4px;letter-spacing:-0.8px}
-.plan-price span{font-size:12px;color:rgba(255,255,255,0.3);font-weight:300}
-.plan-desc{font-size:12px;font-weight:300;color:rgba(255,255,255,0.3);margin-bottom:1.25rem;line-height:1.5}
-.plan ul{list-style:none}
-.plan ul li{padding:6px 0;display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:300;color:rgba(255,255,255,0.45);border-bottom:0.5px solid rgba(255,255,255,0.04)}
-.plan ul li:last-child{border-bottom:none}
-.plan ul li i{color:#378ADD;font-size:14px;margin-top:2px;flex-shrink:0}
+  /* Franja de credibilidad */
+  .trust { border-top: 1px solid var(--dune); border-bottom: 1px solid var(--dune); background: #BFD8E6; }
+  .trust .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding-block: 1.7rem; }
+  @media (max-width: 720px){ .trust .wrap { grid-template-columns: 1fr; gap: 1rem; } }
+  .trust .n { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(180deg, #193B50, #2C566E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .trust small { color: var(--stone); font-size: .9rem; }
 
-/* CTA FINAL */
-.cta-final{background:#000;padding:8rem 1.5rem;text-align:center;border-top:0.5px solid rgba(255,255,255,0.06);position:relative;overflow:hidden}
-.cta-glow{position:absolute;width:min(600px,100vw);height:400px;background:radial-gradient(ellipse,rgba(55,138,221,0.08) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.cta-final h2{font-size:clamp(28px,6vw,52px);font-weight:200;letter-spacing:clamp(-1px,-0.04em,-2.5px);color:#f5f5f7;max-width:500px;margin:0 auto 1.25rem;line-height:1.05;position:relative}
-.cta-final p{font-size:clamp(14px,2vw,17px);font-weight:300;color:rgba(255,255,255,0.35);margin-bottom:2.5rem;position:relative}
+  /* Secciones */
+  section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  section.alt { background: var(--sand-2); }
+  section.dark { position: relative; background:
+      radial-gradient(70% 90% at 80% 0%, rgba(143,187,212,.22), rgba(143,187,212,0) 60%),
+      linear-gradient(165deg, #1E4660 0%, #163445 100%);
+    color: var(--sand); overflow: hidden; }
+  section.dark h2, section.dark h3 { color: var(--sand); }
+  section.dark .muted, section.dark .big { color: #BFD8E6; }
+  .kicker { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; color: var(--terra); margin-bottom: .7rem; }
+  section.dark .kicker { color: var(--terra-lite); }
+  h2.title { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; margin-bottom: 1rem; }
+  /* Encabezado de sección centrado (gancho estilo Apple) */
+  .center { text-align: center; }
+  .center .big { margin-left: auto; margin-right: auto; }
 
-/* FOOTER */
-footer{background:#000;border-top:0.5px solid rgba(255,255,255,0.06);padding:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.footer-logo{font-size:14px;font-weight:300;color:rgba(255,255,255,0.5);letter-spacing:-0.3px}
-.footer-logo em{color:#378ADD;font-style:normal}
-.footer-copy{font-size:11px;font-weight:300;color:rgba(255,255,255,0.18)}
+  /* Aparición al hacer scroll (sutil fade + subida) */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  /* Escalonado dentro de cada grilla */
+  .paths .path:nth-child(2), .steps .step:nth-child(2), .plans .plan:nth-child(2), .measure .m:nth-child(2) { transition-delay: .08s; }
+  .steps .step:nth-child(3), .plans .plan:nth-child(3), .measure .m:nth-child(3) { transition-delay: .16s; }
+  .measure .m:nth-child(4) { transition-delay: .24s; }
 
-/* MOBILE */
-@media(max-width:768px){
-  .nav-links{display:none}
-  .stat-row{grid-template-columns:1fr;border-radius:14px}
-  .stat-cell{padding:1.5rem 1rem}
-  .hero-scroll{display:none}
-  .hero-btns{flex-direction:column;align-items:center;width:100%}
-  .btn-blue,.btn-ghost{width:100%;max-width:280px;text-align:center}
-  .cards-grid{grid-template-columns:1fr 1fr}
-  .plans-grid{grid-template-columns:1fr}
-  .step-row{gap:1rem}
-}
-@media(max-width:400px){
-  .cards-grid{grid-template-columns:1fr}
-  nav{padding:0 1rem}
-  .hero{padding:5rem 1rem 4rem}
-  .band,.cards-section,.how-section,.quote-section,.plans-section,.cta-final{padding-left:1rem;padding-right:1rem}
-}
+  /* Dos caminos · bento */
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.8rem; }
+  @media (max-width: 760px){ .paths { grid-template-columns: 1fr; } }
+  .path { position: relative; border-radius: var(--radius-lg); padding: clamp(2rem, 4vw, 3rem) 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 340px; justify-content: center; transition: opacity .8s var(--ease), transform .55s var(--ease), box-shadow .55s var(--ease); }
+  .path:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+  .path.reveal:not(.in):hover { transform: translateY(22px); box-shadow: none; }
+  .path.p1 { background: linear-gradient(165deg, #E4EDF2, #CFE0EA); }
+  .path.p2 { background: linear-gradient(165deg, #EFEDE4, #E2E0D5); }
+  .path h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; }
+  .path p { color: var(--stone); font-size: 1rem; max-width: 34ch; }
+  .path .btn { margin-top: 1rem; }
+
+  /* Urgencia (visible, no escondida) */
+  .urgent { border: 1.5px solid var(--terra); background: var(--sand); border-radius: var(--radius); padding: 1.5rem 1.7rem; display: flex; gap: 1.2rem; align-items: flex-start; max-width: 860px; margin: 0 auto; }
+  .urgent .mark { color: var(--terra); flex: none; display: flex; margin-top: 2px; }
+  /* Datos de contacto con iconos */
+  .contact { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .7rem; }
+  .contact li { display: flex; align-items: center; gap: .7rem; font-weight: 600; color: var(--basalt); font-size: .98rem; }
+  .contact svg { width: 20px; height: 20px; color: var(--terra); flex: none; }
+  .urgent h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+  .urgent p { margin: 0; color: var(--stone); font-size: .97rem; }
+  .urgent strong { color: var(--basalt); }
+
+  /* Quién te atiende */
+  .bio-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; margin-top: 1.8rem; }
+  @media (max-width: 820px){ .bio-grid { grid-template-columns: 1fr; } }
+  .portrait { aspect-ratio: 4/5; border-radius: var(--radius-lg); background: linear-gradient(160deg, var(--dune), var(--sand-2)); border: 1px solid var(--dune); display: grid; place-items: center; color: var(--stone); text-align: center; padding: 1rem; font-size: .92rem; }
+  .creds { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+  .creds li { padding: .7rem 0; border-bottom: 1px solid var(--dune); display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+  .creds li span:last-child { color: var(--stone); white-space: nowrap; }
+  .awards { margin-top: 1.4rem; font-size: .92rem; color: var(--stone); }
+  .awards strong { color: var(--basalt); }
+
+  /* Pasos */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2rem; }
+  @media (max-width: 820px){ .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--sand); border: 1px solid var(--dune); border-radius: var(--radius-lg); padding: 1.8rem; transition: opacity .8s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+  .step:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--terra-lite); }
+  section.alt .step { background: var(--sand); }
+  .step .num { display: inline-block; font-size: .85rem; font-weight: 700; color: #282D30; background: #8FBBD4; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; margin-bottom: .8rem; }
+  .step h3 { font-size: 1.1rem; }
+  .step p { margin: 0; color: var(--stone); font-size: .95rem; }
+
+  /* Medición */
+  .measure { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+  @media (max-width: 820px){ .measure { grid-template-columns: 1fr 1fr; } }
+  .measure .m { background: #1F4459; border: 1px solid #2C566E; border-radius: var(--radius); padding: 1.3rem; }
+  .measure .m b { color: var(--terra-lite); font-size: 1.05rem; display: block; margin-bottom: .3rem; }
+  .measure .m span { color: #BFD8E6; font-size: .9rem; }
+
+  /* Precios */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2rem; }
+  @media (max-width: 820px){ .plans { grid-template-columns: 1fr; } }
+  .plan { background: var(--sand); border: 1px solid var(--dune); border-radius: var(--radius-lg); padding: 2rem 1.7rem; display: flex; flex-direction: column; transition: opacity .8s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .plan.feat { border-color: var(--terra); border-width: 2px; box-shadow: var(--shadow); }
+  .plan h3 { font-size: 1.15rem; margin-bottom: .2rem; }
+  .plan .price { font-size: 2.1rem; font-weight: 800; color: var(--basalt); margin: .5rem 0 .1rem; letter-spacing: -0.03em; }
+  .plan .price small { font-size: .85rem; color: var(--stone); font-weight: 500; }
+  .plan .desc { color: var(--stone); font-size: .95rem; margin: .4rem 0 1.4rem; }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  /* Qué no se atiende */
+  .notoffer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; margin-top: 1.4rem; }
+  @media (max-width: 720px){ .notoffer { grid-template-columns: 1fr; } }
+  .notoffer div { border-left: 2px solid var(--dune); padding-left: 1rem; }
+  .notoffer b { display: block; }
+  .notoffer p { margin: .2rem 0 0; color: var(--stone); font-size: .93rem; }
+
+  /* FAQ */
+  details.faq { border-bottom: 1px solid var(--dune); }
+  details.faq summary { list-style: none; cursor: pointer; padding: 1.1rem 0; font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--terra); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+  details.faq[open] summary::after { transform: rotate(45deg); }
+  details.faq .a { padding: 0 0 1.2rem; color: var(--stone); max-width: 72ch; }
+
+  /* Agendar */
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; margin-top: 1.8rem; }
+  @media (max-width: 820px){ .book-grid { grid-template-columns: 1fr; } }
+  form.book { display: grid; gap: .9rem; }
+  form.book label { font-weight: 600; font-size: .88rem; display: block; margin-bottom: .3rem; }
+  form.book input, form.book select { width: 100%; padding: .85rem 1rem; border: 1px solid var(--dune); border-radius: 12px; font-family: var(--f); font-size: 1rem; color: var(--basalt); background: var(--sand); }
+  form.book input:focus, form.book select:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(25,59,80,.18); }
+  .book .note { font-size: .82rem; color: var(--stone); }
+  .book-ok { display: none; background: #193B50; color: var(--sand); padding: 1rem; border-radius: 12px; font-weight: 500; }
+
+  /* Footer */
+  footer.site { background: #193B50; color: #BFD8E6; padding-block: 3.4rem 2rem; }
+  footer.site .grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; }
+  @media (max-width: 760px){ footer.site .grid { grid-template-columns: 1fr; } }
+  footer.site .brand { color: var(--sand); margin-bottom: .8rem; }
+  footer.site h4 { color: var(--sand); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .9rem; }
+  footer.site a { color: #BFD8E6; font-size: .93rem; }
+  footer.site a:hover { color: var(--terra-lite); }
+  footer.site p { margin: 0 0 .55rem; }
+  .foot-bottom { border-top: 1px solid #2C566E; margin-top: 2.5rem; padding-top: 1.4rem; font-size: .8rem; color: #7E94A0; }
+
+  /* CTA flotante: agendar en cualquier scroll */
+  .float-cta { position: fixed; right: 18px; bottom: 18px; z-index: 80; box-shadow: var(--shadow); }
+
+  @media (max-width: 760px){
+    nav.links { display: none; }
+    .menu-btn { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce){ *, html { transition: none !important; animation: none !important; scroll-behavior: auto; } .reveal { opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo">hold<em>me</em>.cl</div>
-  <div class="nav-links">
-    <span>Plataforma</span>
-    <span>Cómo funciona</span>
-    <span>Planes</span>
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <!-- Monograma provisional: dos cerros y un sol (la marca real llega en SVG) -->
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="15" r="6" fill="#8FBBD4"/>
+        <path d="M2 34L14 16l8 11 5-7 11 14H2z" fill="#193B50"/>
+      </svg>
+      Timing
+    </div>
+    <nav class="links">
+      <a href="#atencion">Atención online</a>
+      <a href="#quien">Quién te atiende</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#agendar" class="btn btn-solid btn-sm">Agendar una hora</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menú"><span></span><span></span><span></span></button>
   </div>
-  <button class="nav-cta" onclick="document.querySelector('.cta-final').scrollIntoView({behavior:'smooth'})">Demo gratuita</button>
-</nav>
+</header>
 
+<!-- Hero centrado: banner estilo Apple -->
 <section class="hero">
-  <div class="hero-glow"></div>
-  <div class="eyebrow">Salud mental laboral · Chile</div>
-  <h1>Protege a tu equipo.<br><em>Antes de que<br>sea tarde.</em></h1>
-  <p class="hero-sub">La plataforma que detecta, alerta y previene el riesgo suicida en trabajadores — en tiempo real, sin fricción para RRHH.</p>
-  <div class="hero-btns">
-    <button class="btn-blue" onclick="document.querySelector('.cta-final').scrollIntoView({behavior:'smooth'})">Solicitar demo gratuita</button>
-    <button class="btn-ghost" onclick="document.querySelector('.how-section').scrollIntoView({behavior:'smooth'})">Ver cómo funciona</button>
+  <div class="wrap">
+    <span class="eyebrow">Terapia psicológica online · Chile</span>
+    <h1>Un psicólogo clínico, cuando lo necesites.</h1>
+    <p class="sub">Atención individual para adultos, en videollamada, en todo Chile. La primera conversación es gratis.</p>
+    <div class="hero-actions">
+      <a href="#agendar" class="btn btn-solid">Agendar una hora</a>
+      <a href="#atencion" class="link-arrow">Cómo funciona</a>
+    </div>
+    <span class="free">Primera conversación sin costo · 20 min</span>
+
+    <!-- Tarjeta ilustrativa de videollamada (no es una foto real) -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-screen">
+        <span class="hv-badge"><span class="hv-dot"></span> Sesión segura · cifrada</span>
+        <div class="hv-avatar">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="15" r="6" fill="#8FBBD4"/>
+            <path d="M2 34L14 16l8 11 5-7 11 14H2z" fill="#193B50"/>
+          </svg>
+        </div>
+        <div class="hv-self">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" fill="#44565F"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="#44565F"/></svg>
+        </div>
+      </div>
+      <div class="hv-bar">
+        <span class="hv-ctrl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg></span>
+        <span class="hv-ctrl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>
+        <span class="hv-ctrl end"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.39-.03L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.5 2.46a1 1 0 0 1-1.39.03 12.6 12.6 0 0 0-2.66-1.85.998.998 0 0 1-.56-.9v-3.1A16.9 16.9 0 0 0 12 9z"/></svg></span>
+      </div>
+    </div>
   </div>
-  <div class="hero-scroll">↓ &nbsp; scroll</div>
 </section>
 
-<div class="band">
-  <div class="eyebrow">El problema es real</div>
-  <h2>El riesgo psicológico es invisible. Las consecuencias, no.</h2>
-  <p class="sub">La mayoría de las empresas actúa cuando ya es tarde. Holdme cambia eso.</p>
-  <div class="stat-row">
-    <div class="stat-cell"><div class="stat-n"><em>1</em> de 5</div><div class="stat-l">trabajadores tiene riesgo psicológico silencioso</div></div>
-    <div class="stat-cell"><div class="stat-n"><em>73</em>%</div><div class="stat-l">de los casos son prevenibles con detección temprana</div></div>
-    <div class="stat-cell"><div class="stat-n"><em>24</em>/7</div><div class="stat-l">monitoreo continuo sin intervención manual</div></div>
+<!-- Credibilidad verificable -->
+<div class="trust">
+  <div class="wrap">
+    <div><div class="n">+2.000</div><small>atenciones por telemedicina en ACHS Salud (2025–2026)</small></div>
+    <div><div class="n">100% online</div><small>por videollamada, desde Arica a Punta Arenas</small></div>
+    <div><div class="n">Se mide</div><small>cada proceso con instrumentos clínicos, no con sensaciones</small></div>
   </div>
 </div>
 
-<div class="cards-section">
-  <div class="section-head">
-    <div class="eyebrow">Plataforma</div>
-    <h2>Tecnología que cuida personas.</h2>
-    <p class="sub">Diseñada para que RRHH actúe con claridad, no con intuición.</p>
-  </div>
-  <div class="cards-grid">
-    <div class="card"><div class="card-icon"><i class="ti ti-radar"></i></div><h3>Detección temprana</h3><p>Identifica patrones de riesgo antes de que escalen a crisis.</p></div>
-    <div class="card"><div class="card-icon"><i class="ti ti-bell"></i></div><h3>Alertas inteligentes</h3><p>Notificaciones priorizadas con nivel de urgencia y protocolo.</p></div>
-    <div class="card"><div class="card-icon"><i class="ti ti-chart-bar"></i></div><h3>Dashboard ejecutivo</h3><p>Métricas de bienestar organizacional en tiempo real.</p></div>
-    <div class="card"><div class="card-icon"><i class="ti ti-lock"></i></div><h3>Privacidad total</h3><p>Cumplimiento Ley 21.096. Datos anonimizados por diseño.</p></div>
-    <div class="card"><div class="card-icon"><i class="ti ti-users"></i></div><h3>Protocolos clínicos</h3><p>Cada alerta viene con pasos de intervención validados.</p></div>
-    <div class="card"><div class="card-icon"><i class="ti ti-report-analytics"></i></div><h3>Trazabilidad total</h3><p>Historial auditado para cumplimiento normativo y legal.</p></div>
-  </div>
-</div>
-
-<div class="how-section">
-  <div class="how-inner">
-    <div class="how-head">
-      <div class="eyebrow">Cómo funciona</div>
-      <h2>Simple para RRHH.<br>Poderoso por dentro.</h2>
+<!-- Dos caminos · bento -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <h2 class="title">¿Qué estás buscando?</h2>
     </div>
-    <div class="steps-col">
-      <div class="step-row">
-        <div class="step-num-big">01</div>
-        <div class="step-content"><h3>Integración en 48 horas</h3><p>Holdme se conecta a tus sistemas de RRHH sin fricción técnica. Sin instalaciones complejas, sin cambiar procesos internos.</p></div>
+    <div class="paths">
+      <div class="path p1">
+        <h3>Atención para ti</h3>
+        <p>Psicoterapia individual para adultos, por videollamada. Agendas, pagas y recibes el enlace. Simple.</p>
+        <a href="#atencion" class="btn btn-solid">Ver atención online</a>
       </div>
-      <div class="step-row">
-        <div class="step-num-big">02</div>
-        <div class="step-content"><h3>Monitoreo continuo</h3><p>La plataforma analiza señales de comportamiento y bienestar de forma anónima y permanente, en segundo plano.</p></div>
-      </div>
-      <div class="step-row">
-        <div class="step-num-big">03</div>
-        <div class="step-content"><h3>Alerta y acción</h3><p>RRHH recibe alertas clasificadas con nivel de riesgo y protocolos listos. Sin ambigüedad. Sin tiempo perdido.</p></div>
+      <div class="path p2">
+        <h3>Para empresas</h3>
+        <p>Timing desarrolla programas de salud mental para empresas y comunidades educativas, con respaldo de innovación.</p>
+        <a href="#empresas" class="btn btn-outline">Línea organizacional</a>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="quote-section">
-  <div class="quote-inner">
-    <p class="quote-text">"Holdme nos permitió detectar situaciones críticas que el equipo no habría identificado a tiempo. Es la herramienta que todo RRHH necesita hoy."</p>
-    <div class="quote-attr"><strong>Valentina Morales</strong> · Gerenta de Personas, empresa minera, Antofagasta</div>
+<!-- Urgencia: visible -->
+<section class="alt" style="padding-block:clamp(2rem,4vw,2.5rem)">
+  <div class="wrap">
+    <div class="urgent">
+      <span class="mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg></span>
+      <div>
+        <h3>Esto no es un servicio de urgencias</h3>
+        <p>Si estás en riesgo vital o pensando en hacerte daño, llama ahora a <strong>SAMU 131</strong> o a <strong>Salud Responde 600 360 7777</strong> (gratis, 24 horas). La atención en Timing se agenda con anticipación y no reemplaza una urgencia.</p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="plans-section">
-  <div class="plans-inner">
-    <div class="eyebrow">Planes</div>
-    <h2>Para cada organización.</h2>
-    <p class="sub">Implementación incluida. Sin costos ocultos.</p>
-    <div class="plans-grid">
+<!-- Atención online -->
+<section id="atencion">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Atención online</span>
+      <h2 class="title">Cómo funciona una sesión</h2>
+      <p class="big">Terapia 100% por videollamada. Sesiones de 50 minutos. No instalas nada: te llega un enlace al confirmar y entras desde el navegador.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Agendas y pagas</h3><p>Eliges día y hora disponibles y pagas en el mismo paso. Recibes la boleta.</p></div>
+      <div class="step"><span class="num">2</span><h3>Recibes el enlace</h3><p>Te llega el enlace de la videollamada y recordatorios por correo y WhatsApp.</p></div>
+      <div class="step"><span class="num">3</span><h3>Nos vemos</h3><p>Sesión de 50 minutos desde donde estés, en Chile o fuera del país.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Quién te atiende -->
+<section id="quien" class="alt">
+  <div class="wrap">
+    <span class="kicker">Quién te atiende</span>
+    <h2 class="title">Nicolás Castro Rodríguez</h2>
+    <div class="bio-grid">
+      <div class="portrait">Tu foto real aquí<br><small>(luz natural, encuadre amplio)</small></div>
+      <div>
+        <p class="big">Psicólogo clínico, titulado en 2021. Desde marzo de 2025 atiende por telemedicina en ACHS Salud Santiago, con más de 2.000 atenciones acumuladas. Todas sus sesiones son por videollamada.</p>
+        <ul class="creds">
+          <li><span>Licenciado y título de Psicólogo</span><span>U. de La Serena · 2021</span></li>
+          <li><span>Diplomado en Neuropsicología</span><span>PUC · 2022</span></li>
+          <li><span>Curso de neuropsicología y cognición</span><span>PUC · 2021</span></li>
+          <li><span>Evaluación neuropsicológica de personas mayores</span><span>PUC · 2021</span></li>
+        </ul>
+        <p class="awards"><strong>Respaldo de innovación:</strong> incubación IncubaUC (Centro de Innovación UC, 2023), Top 100 Desafío Emprendedor Banco de Chile y financiamiento CORFO Semilla Inicia. La tecnología es prueba de rigor; la atención es humana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- La terapia se mide -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">La terapia se mide</span>
+      <h2 class="title">Vas a ver tu avance en datos</h2>
+      <p class="big">Casi ningún perfil lo ofrece: acá cada proceso se mide con instrumentos clínicos. No se promete un resultado, se observa el cambio sesión a sesión.</p>
+    </div>
+    <div class="measure">
+      <div class="m"><b>ORS</b><span>Medida de resultado en todas las sesiones.</span></div>
+      <div class="m"><b>DASS-21</b><span>Evaluación de ansiedad, depresión y estrés.</span></div>
+      <div class="m"><b>8 sesiones</b><span>Protocolo breve estructurado con medición.</span></div>
+      <div class="m"><b>CIE-11</b><span>Codificación diagnóstica estándar.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Precios -->
+<section id="precios">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Precios</span>
+      <h2 class="title">Valores claros, sin letra chica</h2>
+      <p class="big">El precio está a la vista porque es lo primero que necesitas saber. Pago con débito, crédito o transferencia, y boleta al instante.</p>
+    </div>
+    <div class="plans">
       <div class="plan">
-        <h3>Starter</h3>
-        <div class="plan-price">$290.000 <span>/ mes CLP</span></div>
-        <p class="plan-desc">Hasta 100 trabajadores</p>
-        <ul>
-          <li><i class="ti ti-check"></i>Monitoreo de riesgo básico</li>
-          <li><i class="ti ti-check"></i>Alertas por correo</li>
-          <li><i class="ti ti-check"></i>Reportes mensuales</li>
-        </ul>
+        <h3>Primera conversación</h3>
+        <div class="price">Gratis <small>· 20 min</small></div>
+        <p class="desc">Nos conocemos, me cuentas qué buscas y vemos si puedo ayudarte. Sin compromiso.</p>
+        <a href="#agendar" class="btn btn-outline">Agendar</a>
       </div>
-      <div class="plan star">
-        <div class="plan-label">Más elegido</div>
-        <h3>Profesional</h3>
-        <div class="plan-price">$690.000 <span>/ mes CLP</span></div>
-        <p class="plan-desc">100 a 500 trabajadores</p>
-        <ul>
-          <li><i class="ti ti-check"></i>Dashboard en tiempo real</li>
-          <li><i class="ti ti-check"></i>Protocolos de intervención</li>
-          <li><i class="ti ti-check"></i>Integración RRHH</li>
-          <li><i class="ti ti-check"></i>Soporte prioritario 24/5</li>
-        </ul>
+      <div class="plan feat">
+        <h3>Sesión individual</h3>
+        <div class="price">$35.000 <small>CLP · 50 min</small></div>
+        <p class="desc">Psicoterapia por videollamada. Agenda flexible y recordatorios para no perder la hora.</p>
+        <a href="#agendar" class="btn btn-solid">Agendar</a>
       </div>
       <div class="plan">
-        <h3>Enterprise</h3>
-        <div class="plan-price">A medida</div>
-        <p class="plan-desc">Grandes organizaciones y holdings</p>
-        <ul>
-          <li><i class="ti ti-check"></i>Multi-sede y multi-empresa</li>
-          <li><i class="ti ti-check"></i>API y integraciones custom</li>
-          <li><i class="ti ti-check"></i>Psicólogo dedicado</li>
-          <li><i class="ti ti-check"></i>SLA garantizado</li>
-        </ul>
+        <h3>Intervención breve</h3>
+        <div class="price">8 sesiones <small>· con medición</small></div>
+        <p class="desc">Proceso estructurado con instrumentos de resultado. Valor del paquete a definir contigo.</p>
+        <a href="#agendar" class="btn btn-outline">Consultar</a>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="cta-final">
-  <div class="cta-glow"></div>
-  <h2>Tu equipo merece más que reaccionar tarde.</h2>
-  <p>Demo gratuita de 30 minutos. Sin compromisos.</p>
-  <button class="btn-blue" onclick="window.location.href='mailto:contacto@holdme.cl'" style="font-family:inherit">Agendar demo ahora</button>
-</div>
+<!-- Qué no se atiende -->
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">Para que llegues informado</span>
+    <h2 class="title">Qué no incluye esta atención</h2>
+    <div class="notoffer">
+      <div><b>Urgencias y crisis</b><p>No es un servicio de urgencia. Ante riesgo vital, SAMU 131 o Salud Responde 600 360 7777.</p></div>
+      <div><b>Recetas de fármacos</b><p>Un psicólogo no prescribe. Si hace falta, se coordina derivación a psiquiatría.</p></div>
+      <div><b>Atención presencial</b><p>Por decisión de modelo, toda la atención es online: así se llega a todo Chile con la misma agenda.</p></div>
+      <div><b>Peritajes o informes para tribunales</b><p>No se realizan en esta línea de atención.</p></div>
+    </div>
+  </div>
+</section>
 
-<footer>
-  <div class="footer-logo">hold<em>me</em>.cl</div>
-  <div class="footer-copy">© 2025 Holdme · Chile · Ley 21.096</div>
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="center">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2 class="title">Antes de agendar</h2>
+    </div>
+    <details class="faq" open><summary>¿Cuánto cuesta y cuánto dura?</summary><div class="a">La sesión individual cuesta $35.000 y dura 50 minutos. La primera conversación para conocernos es gratis y dura unos 20 minutos.</div></details>
+    <details class="faq"><summary>¿Puedo pedir reembolso a mi isapre o Fonasa?</summary><div class="a">Depende de tu previsión y de la verificación de registro como prestador. Escríbeme antes de agendar y te confirmo si aplica y qué documento necesitas.</div></details>
+    <details class="faq"><summary>¿Cómo es la videollamada?</summary><div class="a">Entras desde el navegador con el enlace que te llega al confirmar. No necesitas instalar ninguna aplicación.</div></details>
+    <details class="faq"><summary>¿Es confidencial?</summary><div class="a">Sí. Lo que conversamos está protegido por secreto profesional. El motivo de consulta no entra a ninguna herramienta de análisis.</div></details>
+    <details class="faq"><summary>¿Qué pasa si necesito cancelar?</summary><div class="a">Puedes reprogramar avisando con al menos 24 horas de anticipación, sin costo.</div></details>
+    <details class="faq"><summary>¿Atiendes fuera de Chile?</summary><div class="a">Sí, también a chilenos en el extranjero, por videollamada.</div></details>
+  </div>
+</section>
+
+<!-- Agendar -->
+<section id="agendar" class="alt">
+  <div class="wrap book-grid">
+    <div>
+      <span class="kicker">Agendar</span>
+      <h2 class="title">Reserva tu hora</h2>
+      <p class="big">Déjame tus datos y coordinamos. En la versión final vas a poder elegir día y hora y pagar en el mismo paso.</p>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> hola@timing.cl</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Lun a Vie · agenda según disponibilidad</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Online, en todo Chile</li>
+      </ul>
+    </div>
+    <div>
+      <form class="book" id="bookForm" novalidate>
+        <div><label for="n">Nombre</label><input id="n" name="n" type="text" required></div>
+        <div><label for="e">Correo</label><input id="e" name="e" type="email" required></div>
+        <div><label for="p">Teléfono</label><input id="p" name="p" type="tel" required></div>
+        <div><label for="t">Motivo (en una línea)</label><input id="t" name="t" type="text" placeholder="Ej: ansiedad, estrés laboral, un cambio difícil"></div>
+        <button type="submit" class="btn btn-solid">Solicitar hora</button>
+        <p class="note">Prototipo: el envío es de demostración. Sólo te pido lo mínimo; el resto se ve dentro de la sesión.</p>
+        <div class="book-ok" id="bookOk">Listo. Recibí tu solicitud (demo). Te escribo para coordinar día y hora.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="brand" style="font-weight:700;font-size:1.2rem">Timing</div>
+        <p>Atención psicológica clínica online para adultos, en todo Chile. Psicólogo clínico Nicolás Castro Rodríguez.</p>
+        <p style="font-size:.82rem;color:#7E94A0">Si es una urgencia: SAMU 131 · Salud Responde 600 360 7777 (24 h).</p>
+      </div>
+      <div>
+        <h4>Sitio</h4>
+        <p><a href="#atencion">Atención online</a></p>
+        <p><a href="#quien">Quién te atiende</a></p>
+        <p><a href="#precios">Precios</a></p>
+        <p><a href="#agendar">Agendar</a></p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p><a href="#">Privacidad</a></p>
+        <p><a href="#">Consentimiento informado</a></p>
+        <p><a href="#">Términos</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Timing · Prototipo de diseño. Textos y valores de ejemplo, en revisión. Antes de publicar, un abogado revisa privacidad y consentimiento.</div>
+  </div>
 </footer>
 
+<a href="#agendar" class="btn btn-solid float-cta">Agendar una hora</a>
+
+<script>
+  var f = document.getElementById('bookForm');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    document.getElementById('bookOk').style.display = 'block';
+    f.querySelector('button[type=submit]').disabled = true;
+  });
+  document.querySelector('.menu-btn').addEventListener('click', function(){
+    document.getElementById('atencion').scrollIntoView();
+  });
+
+  // Aparición sutil al entrar en pantalla (respeta reduce-motion)
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.hero-visual, .center, .path, .step, .plan, .measure .m, .urgent, .bio-grid, .notoffer > div, details.faq, .book-grid > div');
+    if (reduce || !('IntersectionObserver' in window)) { return; }
+    items.forEach(function(el){ el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  })();
+</script>
 </body>
 </html>
