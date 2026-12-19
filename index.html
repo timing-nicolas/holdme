@@ -246,6 +246,9 @@
   form.book input:focus, form.book select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(143,187,212,.22); }
   .book .note { font-size: .82rem; color: var(--text-2); }
   .book-ok { display: none; background: var(--panel-strong); border: 1px solid var(--accent); color: var(--text); padding: 1rem; border-radius: 12px; font-weight: 500; }
+  /* Slot de agenda embebida (Reservo + Webpay) */
+  .book-embed { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: rgba(255,255,255,.04); min-height: 640px; }
+  .book-embed iframe { width: 100%; min-height: 640px; border: 0; display: block; }
 
   /* Footer */
   footer.site { background: rgba(0,0,0,.28); color: var(--text-2); padding-block: 3.4rem 2rem; border-top: 1px solid rgba(255,255,255,.08); }
@@ -586,7 +589,7 @@
     <div>
       <span class="kicker">Agendar</span>
       <h2 class="title">Reserva tu hora</h2>
-      <p class="big">Déjame tus datos y coordinamos. En la versión final vas a poder elegir día y hora y pagar en el mismo paso.</p>
+      <p class="big">Déjame tus datos y coordinamos. Muy pronto vas a poder elegir día y hora y pagar en el mismo paso, de forma segura con <strong>Webpay</strong>.</p>
       <ul class="contact">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> hola@timing.cl</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Lun a Vie · agenda según disponibilidad</li>
@@ -594,13 +597,15 @@
       </ul>
     </div>
     <div>
+      <!-- Slot para insertar la agenda de Reservo (pago Webpay). Al pegar la URL en el script, reemplaza al formulario. -->
+      <div class="book-embed" id="bookEmbed" hidden></div>
       <form class="book" id="bookForm" novalidate>
         <div><label for="n">Nombre</label><input id="n" name="n" type="text" required></div>
         <div><label for="e">Correo</label><input id="e" name="e" type="email" required></div>
         <div><label for="p">Teléfono</label><input id="p" name="p" type="tel" required></div>
         <div><label for="t">Motivo (en una línea)</label><input id="t" name="t" type="text" placeholder="Ej: ansiedad, estrés laboral, un cambio difícil"></div>
         <button type="submit" class="btn btn-solid">Solicitar hora</button>
-        <p class="note">Prototipo: el envío es de demostración. Sólo te pido lo mínimo; el resto se ve dentro de la sesión.</p>
+        <p class="note">Agenda con pago en línea (Webpay) en integración. Por ahora déjame tus datos y coordinamos; te pido lo mínimo.</p>
         <div class="book-ok" id="bookOk">Listo. Recibí tu solicitud (demo). Te escribo para coordinar día y hora.</div>
       </form>
     </div>
@@ -791,6 +796,26 @@
         card.scrollIntoView({ block:'start' });
       });
     });
+  })();
+
+  // --- Agendamiento con pago (Webpay) vía plataforma externa (Reservo) ---
+  (function(){
+    // CÓMO ACTIVARLO:
+    // 1) Crea tu cuenta en Reservo (reservo.cl), activa el pago con Webpay y exige "pago al reservar".
+    // 2) Copia la URL de inserción (iframe) de tu agenda y pégala entre las comillas de abajo.
+    //    Al hacerlo, la agenda reemplaza automáticamente al formulario de contacto.
+    var RESERVO_EMBED_URL = "";
+    if (!RESERVO_EMBED_URL) return; // Sin URL se mantiene el formulario de contacto como respaldo.
+    var slot = document.getElementById('bookEmbed');
+    var form = document.getElementById('bookForm');
+    if (!slot) return;
+    var ifr = document.createElement('iframe');
+    ifr.src = RESERVO_EMBED_URL;
+    ifr.loading = 'lazy';
+    ifr.title = 'Agenda tu hora y paga con Webpay';
+    slot.appendChild(ifr);
+    slot.hidden = false;
+    if (form) form.hidden = true;
   })();
 </script>
 </body>
