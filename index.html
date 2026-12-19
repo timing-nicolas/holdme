@@ -257,6 +257,22 @@
   footer.site p { margin: 0 0 .55rem; }
   .foot-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 2.5rem; padding-top: 1.4rem; font-size: .8rem; color: #7E94A0; }
 
+  /* Enganche: quienes retoman (−50% + hora prioritaria) */
+  .returning { margin-top: 1.3rem; border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: clamp(1.6rem, 3.5vw, 2.4rem); display: grid; grid-template-columns: 1.4fr .9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; background: linear-gradient(135deg, rgba(143,187,212,.18), rgba(143,187,212,.05)); box-shadow: 0 0 0 4px rgba(143,187,212,.08); }
+  @media (max-width: 760px){ .returning { grid-template-columns: 1fr; } }
+  .ret-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--ink); background: var(--accent); padding: .32rem .85rem; border-radius: 999px; margin-bottom: .9rem; }
+  .returning h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; margin-bottom: .5rem; }
+  .ret-main p { color: var(--text-2); margin: 0; max-width: 46ch; }
+  .ret-side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
+  @media (min-width: 761px){ .ret-side { align-items: flex-end; text-align: right; } }
+  .ret-price { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .ret-price s { color: var(--text-2); font-size: 1.1rem; font-weight: 500; }
+  .ret-price b { color: var(--text); font-size: clamp(2rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; }
+  .ret-price small { color: var(--text-2); font-size: .85rem; font-weight: 500; }
+  .ret-side .btn { width: 100%; justify-content: center; }
+  @media (min-width: 761px){ .ret-side .btn { width: auto; } }
+  .ret-note { font-size: .8rem; color: var(--text-2); }
+
   /* Autoevaluación DASS-21 */
   .quiz-card { max-width: 760px; margin: 2rem auto 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
   .quiz-scale { font-size: .85rem; color: var(--text-2); margin: 0 0 1.2rem; text-align: center; line-height: 1.5; }
@@ -508,6 +524,20 @@
         <a href="#agendar" class="btn btn-outline">Consultar</a>
       </div>
     </div>
+
+    <!-- Enganche: quienes retoman pagan la mitad y tienen hora prioritaria -->
+    <div class="returning">
+      <div class="ret-main">
+        <span class="ret-badge">−50% · para quienes vuelven</span>
+        <h3>Si ya te atendiste conmigo, retomar cuesta la mitad</h3>
+        <p>Hora prioritaria en la agenda y continuidad de tu proceso: seguimos donde lo dejamos, con tu historia y tus mediciones. El mismo cuidado, a mitad de valor.</p>
+      </div>
+      <div class="ret-side">
+        <div class="ret-price"><s>$35.000</s><b>$17.500</b><small>CLP · 50 min</small></div>
+        <a href="#agendar" class="btn btn-solid">Retomar mi proceso</a>
+        <span class="ret-note">Para personas que ya tuvieron sesiones conmigo.</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -612,7 +642,7 @@
   // Aparición sutil al entrar en pantalla (respeta reduce-motion)
   (function(){
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = document.querySelectorAll('.hero-visual, .center, .path, .step, .plan, .measure .m, .urgent, .bio-grid, .notoffer > div, details.faq, .book-grid > div');
+    var items = document.querySelectorAll('.hero-visual, .center, .path, .step, .plan, .returning, .measure .m, .urgent, .bio-grid, .notoffer > div, details.faq, .book-grid > div');
     if (reduce || !('IntersectionObserver' in window)) { return; }
     items.forEach(function(el){ el.classList.add('reveal'); });
     var io = new IntersectionObserver(function(entries){
