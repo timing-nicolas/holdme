@@ -2,821 +2,704 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Timing</title>
-<meta name="claude:search" content="Sitio de Timing, centro de atención psicológica clínica online para adultos en Chile, con el psicólogo clínico Nicolás Castro. Tema oscuro: fondo de gradiente azul tinta con glow celeste, inspirado en Apple. Hero centrado de titular grande, botones pill, grilla bento, apariciones sutiles al hacer scroll y micro-interacciones. Acentos en celeste, tarjeta de videollamada clara que flota. Muestra credenciales, más de 2.000 atenciones por telemedicina, cómo funciona la sesión, que la terapia se mide (ORS, DASS-21), precios con cifra, preguntas frecuentes, un bloque de urgencias y un paso para agendar. Prototipo para llevar a producción.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timing | Psicólogo online para adultos en Chile</title>
+<link rel="canonical" href="https://timingok.cl/">
+<meta name="description" content="Terapia psicológica online para adultos en todo Chile, por videollamada. La primera conversación es gratis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Timing">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://timingok.cl/">
+<meta property="og:title" content="Timing | Psicólogo online para adultos en Chile">
+<meta property="og:description" content="Terapia psicológica online para adultos en todo Chile, por videollamada. La primera conversación es gratis.">
+<meta property="og:image" content="https://timingok.cl/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F2430">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23193B50%22/%3E%3Cg transform=%22translate%287.5 17.3%29 scale%28.1013%29%22%3E%3Ccircle cx=%22312%22 cy=%22104%22 r=%2246%22 fill=%22%238FBBD4%22/%3E%3Cpath d=%22M167.43 0L334.86 290H0ZM388 128L483.55 290H376L336 219Z%22 fill=%22%23EDF3F6%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  /* ---- Timing · TEMA OSCURO · fondo azul tinta con glow celeste ----
-     Inter (grotesca humanista). El fondo principal es el gradiente que al cliente
-     le gustó (azul tinta). Texto claro, acentos celeste, tarjetas de vidrio sutil,
-     y la tarjeta de videollamada se mantiene clara para "flotar" sobre el azul. */
-  :root {
-    /* Fondo principal (el gradiente protagonista) */
-    --bg-top:   #1E4660;
-    --bg-mid:   #15303F;
-    --bg-bot:   #122A38;
+/* Timing · sistema espacial
+   El logo (dos cerros y un sol) es el paisaje del sitio. Todo se ordena por profundidad:
+   cielo > cordillera > superficie > ventanas. La luz siempre viene del sol. */
+:root{
+  --noche:#122A38;--tinta:#193B50;--azul:#1E4660;--senal:#8FBBD4;--bruma:#BFD8E6;
+  --ink:#11242F;--text:#EDF3F6;--text-2:#B4CAD6;--line:rgba(191,216,230,.18);
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.3,1.35,.5,1);
+  --gut:max(5vw,20px);--r:32px;color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--text);font:400 1.0625rem/1.6 "Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:650;line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.75rem)}h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid var(--senal);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.lead{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.5;color:var(--text-2);max-width:56ch;text-wrap:pretty}
+.sec{padding-block:clamp(88px,12vw,176px)}
+.head{display:grid;gap:22px;margin-bottom:clamp(40px,6vw,80px);max-width:820px}
+.skip{position:fixed;left:16px;top:-80px;z-index:99;background:var(--bruma);color:var(--ink);padding:12px 18px;border-radius:12px}.skip:focus{top:16px}
 
-    --ink:      #11242F;   /* texto oscuro sobre acentos claros (botones) */
-    --text:     #EDF3F6;   /* texto principal claro */
-    --text-2:   #A9C2D0;   /* texto secundario (celeste grisáceo) */
+/* Botones */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:99px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .5s var(--ease),background-color .3s,box-shadow .5s var(--ease)}
+.btn svg{width:18px;height:18px;transition:transform .5s var(--ease)}
+.btn:hover svg{transform:translateX(5px)}.btn:active{transform:scale(.97)}
+.luz{background:var(--bruma);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 34px -12px rgba(143,187,212,.55)}
+.luz:hover{background:#D6E7F0;transform:translateY(-2px);box-shadow:0 1px 0 #fff inset,0 24px 44px -14px rgba(143,187,212,.7)}
+.osc{background:var(--ink);color:var(--text)}.osc:hover{background:var(--tinta);transform:translateY(-2px)}
+.bor{box-shadow:0 0 0 1.5px rgba(191,216,230,.4) inset}.bor:hover{background:rgba(191,216,230,.12)}
+.txt{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/100% 1.5px no-repeat;transition:background-size .5s var(--ease)}
+.txt:hover{background-size:0 1.5px;background-position:100% calc(50% + 14px)}
 
-    --panel:        rgba(255,255,255,.055); /* tarjeta de vidrio */
-    --panel-strong: rgba(255,255,255,.09);
-    --border:       rgba(255,255,255,.12);
+/* Navegación flotante */
+.top{position:fixed;inset:14px 0 auto;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:6px;width:min(1240px,100% - 2*max(2.5vw,12px));padding:8px 8px 8px 20px;border-radius:99px;transition:width .8s var(--ease),background-color .5s,box-shadow .5s}
+.stuck .bar{width:min(960px,100% - 2*max(2.5vw,12px));background:rgba(14,34,46,.94);box-shadow:0 0 0 1px var(--line) inset,0 20px 50px -20px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none;margin-right:auto;min-height:44px}
+.brand svg{width:44px;height:auto;overflow:visible}.brand.full svg{width:136px}
+.links{display:flex}.links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-size:.95rem;font-weight:500;text-decoration:none;color:var(--text);transition:background-color .3s;white-space:nowrap}
+.links a:hover{background:rgba(191,216,230,.14)}.links a.on{background:rgba(191,216,230,.18)}
+.bar .btn{min-height:46px;padding:0 22px;font-size:.95rem}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:50%;background:rgba(191,216,230,.14);cursor:pointer;place-items:center}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .4s var(--ease)}.burger i+i{margin-top:5px}
+.menu .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}.menu .burger i+i{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:900px){
+  .burger{display:grid;align-content:center;justify-items:center}
+  .links{position:absolute;top:calc(100% + 10px);left:max(2.5vw,12px);right:max(2.5vw,12px);flex-direction:column;padding:12px;border-radius:28px;background:var(--tinta);box-shadow:0 0 0 1px var(--line) inset,0 40px 80px -20px rgba(0,0,0,.7);transform-origin:90% 0;transform:scale(.92) translateY(-12px);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .25s,visibility .25s}
+  .menu .links{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .links a{min-height:54px;font-size:1.2rem}
+}
+@media(max-width:420px){.bar .btn{padding:0 16px}.bar{padding-left:14px}}
 
-    --accent:   #8FBBD4;   /* celeste señal · interactivo */
-    --accent-2: #BFD8E6;   /* celeste bruma · franjas y detalles */
-    --deep:     #193B50;   /* azul tinta sólido (tarjeta clara, franja) */
+/* Cordillera */
+.ridge{position:absolute;left:-6%;width:112%;bottom:0;will-change:transform}
+.rf{fill:var(--a)}.rs{fill:var(--b)}.rk{fill:var(--bruma);opacity:.9}
+.r1{--a:#3A6B86;--b:#34627C;height:78%}.r2{--a:#2C5974;--b:#264F68;height:68%}
+.r3{--a:#23506A;--b:#193F55;height:74%}.r4{--a:#17384B;--b:#122D3D;height:46%}
+.sun{position:absolute;border-radius:50%;background:linear-gradient(180deg,#D3E5EF,#8FBBD4 85%)}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(143,187,212,.5),rgba(143,187,212,.16) 45%,rgba(143,187,212,0))}
 
-    --f: "Inter", system-ui, -apple-system, sans-serif;
-    --wrap: 1040px;
-    --radius: 14px;
-    --radius-lg: 24px;
-    --shadow: 0 16px 40px rgba(0,0,0,.28);
-    --shadow-lg: 0 34px 80px rgba(0,0,0,.4);
-    --shadow-hover: 0 24px 55px rgba(0,0,0,.36);
-    /* curva de Apple: arranca rápido, frena suave */
-    --ease: cubic-bezier(.22,1,.36,1);
-    color-scheme: dark;
-  }
+/* Mundo: el relieve en 3D vive detrás de toda la página */
+#world{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none}.gl #world{display:block}
+.gl .scene{display:none}
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body { margin: 0; }
-  body {
-    font-family: var(--f);
-    color: var(--text);
-    background:
-      radial-gradient(60% 50% at 82% -5%, rgba(143,187,212,.20), rgba(143,187,212,0) 60%),
-      linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
-    background-attachment: fixed;
-    line-height: 1.6;
-    letter-spacing: -0.01em;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  h1, h2, h3 { font-weight: 700; color: var(--text); margin: 0 0 .5em; line-height: 1.08; text-wrap: balance; letter-spacing: -0.03em; }
-  p { margin: 0 0 1rem; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-  .muted { color: var(--text-2); }
-  .big { font-size: clamp(1.1rem, 2.1vw, 1.3rem); color: var(--text-2); max-width: 60ch; }
+/* Portada */
+.hero{position:relative;isolation:isolate}
+html:not(.gl) .hero{background:linear-gradient(180deg,#0F2430 0,#1E4660 58%,#4A7F9B 100%)}
+.pin{position:relative;min-height:max(680px,100svh);display:grid;align-items:center;overflow:clip}
+.scene{position:absolute;inset:0;z-index:-1}
+.scene>*{position:absolute}.stars{inset:0;width:100%;height:62%;fill:#D6E7F0}
+.orb{left:63%;top:17%;width:clamp(210px,27vw,430px);aspect-ratio:1}.orb .halo{inset:-85%}.orb .sun{inset:0}
+.range{inset:auto 0 0;height:min(62%,620px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,4vw,72px);align-items:center;padding-block:110px 90px}
+h1{font-size:clamp(2.75rem,6.1vw,6.1rem);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.ln{display:block;overflow:clip;overflow-clip-margin:.02em;padding-bottom:.16em;margin-bottom:-.16em;white-space:nowrap}.ln>span{display:block}
+.hero .lead{margin-top:28px;color:#DCE9F0;max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:36px}
+.free{margin-top:22px;font-size:.98rem;color:#DCE9F0}
+@media(min-width:1000px) and (min-height:640px){.gl .hero{height:175svh}.gl .pin{position:sticky;top:0;height:100svh;min-height:0}}
 
-  /* Botones pill (estilo Apple) */
-  .btn { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--f); font-weight: 600; font-size: 1.02rem; padding: .85rem 1.7rem; border-radius: 980px; cursor: pointer; border: 1.5px solid transparent; text-decoration: none; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-  .btn:hover { text-decoration: none; }
-  .btn:active { transform: scale(.98); }
-  .btn-solid { background: linear-gradient(180deg, #A6CDE0, #86B6D2); color: var(--ink); }
-  .btn-solid:hover { background: linear-gradient(180deg, #B7D7E8, #97C3DB); color: var(--ink); }
-  .btn-outline { background: rgba(255,255,255,.04); border-color: var(--border); color: var(--text); }
-  .btn-outline:hover { border-color: rgba(255,255,255,.5); }
-  .btn-sm { padding: .5rem 1.2rem; font-size: .92rem; }
-  /* Enlace con chevron (secundario del hero, estilo Apple) */
-  .link-arrow { font-weight: 600; font-size: 1.02rem; color: var(--accent); display: inline-flex; align-items: center; gap: .15rem; }
-  .link-arrow:hover { text-decoration: none; }
-  .link-arrow::after { content: "›"; font-size: 1.3em; line-height: 1; transform: translateY(-1px); transition: transform .15s; }
-  .link-arrow:hover::after { transform: translate(3px,-1px); }
+/* Ventana de vidrio: la persona se asoma del marco, con el sol detrás */
+.stage{perspective:1300px;perspective-origin:20% 40%;will-change:transform,opacity}
+.win{position:relative;width:min(100%,60vh);margin-left:auto;aspect-ratio:1/1.08;transform-style:preserve-3d;transform:rotateY(calc(-17deg + var(--mx,0)*9deg)) rotateX(calc(4deg - var(--my,0)*7deg));will-change:transform}
+.frame{position:absolute;inset:0;border-radius:36px;background:linear-gradient(155deg,rgba(237,243,246,.3),rgba(143,187,212,.08) 42%,rgba(18,42,56,.42));box-shadow:0 0 0 1.5px rgba(237,243,246,.6) inset,0 0 0 9px rgba(191,216,230,.08) inset,0 70px 90px -40px rgba(6,18,26,.8)}
+.figb{position:absolute;inset:-13% 0 0;overflow:hidden;border-radius:0 0 36px 36px}.figb img{position:absolute;left:50%;bottom:0;width:134%;max-width:none;height:auto;transform:translateX(-51.7%)}
+.ctl{display:flex;justify-content:center;gap:12px;padding:14px}
+.ctl span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#CFDFE8;color:var(--tinta)}.ctl svg{width:20px}.ctl .fin2{background:var(--tinta);color:#fff}
+.dock{position:absolute;left:50%;bottom:22px;padding:9px;border-radius:99px;background:rgba(14,34,46,.88);box-shadow:0 0 0 1px rgba(191,216,230,.25) inset,0 24px 40px -14px rgba(6,18,26,.8);transform:translateX(-50%) translateZ(70px)}
+.dock span{background:rgba(191,216,230,.16);color:var(--bruma)}.dock .fin2{background:var(--bruma)!important;color:var(--ink)!important}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:rgba(14,34,46,.9);color:var(--text);font-size:.95rem;font-weight:550;box-shadow:0 0 0 1px rgba(191,216,230,.28) inset,0 24px 40px -16px rgba(6,18,26,.8);white-space:nowrap}
+.chip svg{width:20px;color:var(--senal)}
+.c1{left:-17%;top:9%;transform:translateZ(100px)}
+.self{position:absolute;right:-9%;bottom:19%;width:27%;aspect-ratio:3/3.7;border-radius:22px;overflow:clip;background:linear-gradient(180deg,#4F88A8,#A9CBDD);box-shadow:0 0 0 1.5px rgba(237,243,246,.75),0 34px 44px -18px rgba(6,18,26,.8);transform:translateZ(130px)}
+.self svg{position:absolute;left:8%;bottom:0;width:84%}
+.view{position:relative;aspect-ratio:4/3.3;background:linear-gradient(180deg,#A9CBDD,#DCE9F0 78%);overflow:clip}
+.view .fig{position:absolute;left:50%;bottom:0;width:62%;transform:translateX(-50%)}
 
-  /* Header */
-  header.site { position: sticky; top: 0; z-index: 50; background: rgba(18,34,45,.72); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid rgba(255,255,255,.08); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 1rem; }
-  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.2rem; color: var(--text); letter-spacing: -0.02em; }
-  .brand svg { width: 30px; height: 30px; flex: none; }
-  nav.links { display: flex; gap: 1.2rem; align-items: center; }
-  nav.links a { font-weight: 500; font-size: .88rem; color: var(--text); white-space: nowrap; }
-  nav.links a:not(.btn) { position: relative; }
-  nav.links a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px; background: var(--accent); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .32s var(--ease); }
-  nav.links a:not(.btn):hover { color: var(--accent); text-decoration: none; }
-  nav.links a:not(.btn):hover::after { transform: scaleX(1); }
-  .menu-btn { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
-  .menu-btn span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; }
+/* Cifras sobre el valle */
+main{overflow-x:clip}
+.trust{min-height:min(82svh,760px);display:grid;align-content:center;padding-block:72px}
+.trust ul{position:relative;display:grid;grid-template-columns:1.2fr 1.25fr 1fr;gap:36px clamp(28px,4vw,64px)}
+.trust ul::before{content:"";position:absolute;inset:-22% -12% -30%;z-index:-1;background:radial-gradient(closest-side,rgba(14,34,46,.72),rgba(14,34,46,0))}
+.trust li{padding-top:26px;border-top:1.5px solid rgba(191,216,230,.5);color:#DCE9F0;line-height:1.45;max-width:36ch}
+.trust b{display:block;font-size:clamp(2.7rem,5.2vw,5rem);font-weight:600;line-height:1;letter-spacing:-.05em;color:var(--text);margin-bottom:14px;white-space:nowrap}
+@media(max-width:860px){.trust ul{grid-template-columns:1fr}.trust{min-height:0}}
 
-  /* Hero centrado (banner estilo Apple) */
-  .hero { position: relative; padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); text-align: center; }
-  .hero::before { content: ""; position: absolute; top: -160px; left: 50%; transform: translateX(-50%); width: 120%; max-width: 1400px; height: 640px; background: radial-gradient(52% 58% at 50% 0%, rgba(143,187,212,.32), rgba(143,187,212,.08) 55%, rgba(143,187,212,0) 75%); pointer-events: none; z-index: 0; }
-  .hero > .wrap { position: relative; z-index: 1; }
-  .eyebrow { display: inline-block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; color: var(--accent); margin-bottom: 1.1rem; }
-  .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.2rem); font-weight: 800; max-width: 18ch; margin: 0 auto .5rem; }
-  .hero .sub { font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--text-2); max-width: 40ch; margin: 1.1rem auto 1.9rem; }
-  .hero-actions { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; justify-content: center; }
-  .hero .free { display: block; font-size: .92rem; color: var(--text-2); font-weight: 500; margin-top: 1.1rem; }
+/* Dos caminos */
+.duo{display:flex;gap:20px;min-height:560px}
+.way{position:relative;flex:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(28px,3.4vw,48px);border-radius:var(--r);overflow:clip;isolation:isolate;transition:flex-grow 1s var(--ease)}
+.way.b{flex:1;background:rgba(20,48,64,.9);box-shadow:0 0 0 1px var(--line) inset}
+.way.a{background:linear-gradient(180deg,#173648,#2C5F7C)}
+@media(hover:hover) and (min-width:861px){.duo:hover .way{flex-grow:1}.duo .way:hover{flex-grow:1.5}}
+.way h3{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.06;letter-spacing:-.035em;margin-bottom:16px}.way p{max-width:36ch;color:#D3E1E9}
+.art{position:absolute;z-index:-1;right:-3%;bottom:-3%;width:min(66%,460px)}.art svg{width:100%;height:auto;overflow:visible}
+#torres{width:min(56%,300px);right:-2%;bottom:-4%}
+.lay{transition:transform 1.1s var(--ease)}.way:hover .lay{transform:translateY(calc(var(--k)*-4.5px))}
+.way .btn{align-self:flex-start}.way .bor{background:#14303F}.way .bor:hover{background:#1E4660}
+@media(max-width:860px){.art,#torres{width:min(54%,300px)}.duo{flex-direction:column}.way{min-height:400px}}
 
-  /* Tarjeta ilustrativa de videollamada (ventana clara que flota sobre el azul) */
-  .hero-visual { max-width: 760px; margin: clamp(2.5rem, 5vw, 3.6rem) auto 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,.14); background: #fff; transition: opacity 1s var(--ease), transform .7s var(--ease), box-shadow .7s var(--ease); }
-  .hero-visual:hover { transform: translateY(-5px); box-shadow: 0 46px 90px rgba(0,0,0,.5); }
-  .hv-screen { position: relative; aspect-ratio: 16/9; background:
-      radial-gradient(90% 120% at 15% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%),
-      radial-gradient(80% 90% at 85% 90%, rgba(25,59,80,.18), rgba(25,59,80,0) 55%),
-      linear-gradient(155deg, #D6E6EE 0%, #9EC3D9 55%, #7FB1CE 100%);
-    display: grid; place-items: center; }
-  .hv-avatar { position: relative; animation: floaty 6s var(--ease) infinite; }
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-  .hv-avatar { width: clamp(80px, 14vw, 116px); height: clamp(80px, 14vw, 116px); border-radius: 50%; background: #F1EDE4; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(25,59,80,.25); }
-  .hv-avatar svg { width: 56%; height: 56%; }
-  .hv-badge { position: absolute; top: 16px; left: 16px; background: rgba(255,255,255,.9); backdrop-filter: blur(6px); font-size: .74rem; font-weight: 600; color: var(--deep); padding: .32rem .75rem; border-radius: 999px; display: inline-flex; gap: .45rem; align-items: center; }
-  .hv-dot { width: 7px; height: 7px; border-radius: 50%; background: #2E9E6B; box-shadow: 0 0 0 3px rgba(46,158,107,.22); }
-  .hv-self { position: absolute; right: 16px; bottom: 16px; width: clamp(64px, 12vw, 92px); aspect-ratio: 3/4; border-radius: 12px; background: linear-gradient(160deg, #E8E6DD, #CDD5D8); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 6px 16px rgba(25,59,80,.2); display: grid; place-items: center; }
-  .hv-self svg { width: 42%; opacity: .5; }
-  .hv-bar { display: flex; gap: .7rem; justify-content: center; align-items: center; padding: .95rem; background: #fff; }
-  .hv-ctrl { width: 40px; height: 40px; border-radius: 50%; background: #E8EAEC; display: grid; place-items: center; }
-  .hv-ctrl svg { width: 18px; height: 18px; color: #44565F; }
-  .hv-ctrl.end { background: #C8503C; }
-  .hv-ctrl.end svg { color: #fff; }
+.sos{display:grid;grid-template-columns:1fr auto;gap:28px 56px;align-items:center;margin-top:20px;padding:clamp(28px,3.4vw,44px);border-radius:var(--r);background:var(--ink)}
+.sos p{color:var(--text-2);margin-top:10px;max-width:58ch}
+.tels{display:flex;flex-wrap:wrap;gap:10px}
+.tel{display:grid;padding:12px 20px;border-radius:18px;text-decoration:none;background:rgba(191,216,230,.12);transition:background-color .3s;line-height:1.35}.tel:hover{background:rgba(191,216,230,.24)}
+.tel b{font-size:1.25rem;letter-spacing:-.02em}.tel span{font-size:.875rem;color:var(--text-2)}
+@media(max-width:980px){.sos{grid-template-columns:1fr}}
 
-  /* Franja de credibilidad (banda celeste clara que resalta sobre el azul) */
-  .trust { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); background: #BFD8E6; }
-  .trust .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding-block: 1.7rem; }
-  @media (max-width: 720px){ .trust .wrap { grid-template-columns: 1fr; gap: 1rem; } }
-  .trust .n { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(180deg, #193B50, #2C566E); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .trust small { color: #3C5560; font-size: .9rem; }
+/* Pasos: láminas que se apilan, de noche a día */
+.pile{display:grid;gap:28px}
+.sheet{position:sticky;top:calc(92px + var(--i)*16px);display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:min(560px,72vh);padding:clamp(28px,4.4vw,68px);border-radius:40px;transform-origin:50% 0;box-shadow:0 -24px 60px -30px rgba(8,22,31,.7);overflow:clip;will-change:transform}
+.sheet::after{content:"";position:absolute;inset:0;background:var(--noche);opacity:var(--v,0);pointer-events:none}
+.s0{background:#24536D}.s1{background:var(--senal);color:var(--ink)}.s2{background:var(--bruma);color:var(--ink)}
+.sheet h3{font-size:clamp(2rem,4vw,3.4rem);line-height:1.03;letter-spacing:-.04em;margin-bottom:18px}.sheet p{font-size:1.15rem;line-height:1.5;max-width:34ch}
+.demo{border-radius:26px;background:#fff;color:var(--ink);padding:22px;width:min(420px,100%);justify-self:center;box-shadow:0 40px 60px -30px rgba(8,22,31,.6);font-size:.95rem;transform:perspective(1200px) rotateY(-9deg) rotateX(3deg);transition:transform 1s var(--ease)}
+.sheet:hover .demo{transform:perspective(1200px)}
+.demo .t{display:flex;justify-content:space-between;font-weight:650;margin-bottom:14px}.demo .t span{font-weight:500;color:#4C6673}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.slots span{padding:12px 0;border-radius:12px;text-align:center;background:#EDF3F6;font-weight:500}.slots .x{color:#7D929D;text-decoration:line-through}.slots .o{background:var(--tinta);color:#fff}
+.pay{display:flex;justify-content:space-between;padding:15px 18px;border-radius:14px;background:var(--bruma);font-weight:650}
+.msg{padding:14px 18px;border-radius:18px 18px 18px 6px;background:#EDF3F6;margin-bottom:10px;line-height:1.45}.msg b{display:block}.msg.l{background:var(--tinta);color:#fff}
+.call{padding:10px}.call .view{aspect-ratio:16/11;border-radius:18px}.call .view .fig{width:72%;max-width:none;height:auto;transform:translateX(-51.7%)}
+@media(max-width:860px){.sheet{grid-template-columns:1fr;gap:28px;align-content:start;border-radius:32px;min-height:0}.demo{padding:16px;transform:none}}
+@media(max-height:640px),(max-width:860px) and (max-height:760px){.sheet{position:relative;top:0}}
 
-  /* Secciones */
-  section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
-  section.alt { background: rgba(255,255,255,.035); }
-  section.dark { position: relative; background:
-      radial-gradient(70% 90% at 80% 0%, rgba(143,187,212,.14), rgba(143,187,212,0) 60%),
-      rgba(0,0,0,.18);
-    overflow: hidden; }
-  section.dark h2, section.dark h3 { color: var(--text); }
-  section.dark .muted, section.dark .big { color: var(--text-2); }
-  .kicker { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; color: var(--accent); margin-bottom: .7rem; }
-  section.dark .kicker { color: var(--accent); }
-  h2.title { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; margin-bottom: 1rem; }
-  /* Encabezado de sección centrado (gancho estilo Apple) */
-  .center { text-align: center; }
-  .center .big { margin-left: auto; margin-right: auto; }
+/* Quién te atiende */
+.bio{display:grid;grid-template-columns:.82fr 1fr;gap:clamp(36px,7vw,112px);align-items:start}
+.port{position:sticky;top:110px;aspect-ratio:4/5;max-height:76vh;width:100%;border-radius:40px;overflow:clip;background:linear-gradient(180deg,#163748,#5E93B0);isolation:isolate}
+.port svg{position:absolute;inset:0;width:100%;height:100%}
+.port img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-51.7%)}
+.bio .lead{margin-top:26px}
+.creds{margin-top:44px;border-top:1px solid var(--line)}
+.creds li{display:grid;grid-template-columns:72px 1fr;gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease)}.creds li:hover{padding-left:12px}
+.creds i{font-style:normal;color:var(--senal);font-weight:600}.creds b{font-weight:600}.creds span{grid-column:2;color:var(--text-2);font-size:.98rem}
+.note{margin-top:32px;color:var(--text-2)}.note b{color:var(--text);font-weight:600}
+@media(max-width:860px){.bio{grid-template-columns:1fr}.port{position:relative;top:0;aspect-ratio:1/1.15}.port img{height:108%}}
 
-  /* Aparición al hacer scroll (sutil fade + subida) */
-  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  .reveal.in { opacity: 1; transform: none; }
-  /* Escalonado dentro de cada grilla */
-  .paths .path:nth-child(2), .steps .step:nth-child(2), .plans .plan:nth-child(2), .measure .m:nth-child(2) { transition-delay: .08s; }
-  .steps .step:nth-child(3), .plans .plan:nth-child(3), .measure .m:nth-child(3) { transition-delay: .16s; }
-  .measure .m:nth-child(4) { transition-delay: .24s; }
+/* Medición */
+.med{background:var(--ink);border-radius:56px;margin-inline:max(1.4vw,8px);padding-block:clamp(72px,9vw,136px)}
+.chart{position:relative;height:clamp(300px,36vw,440px);margin:clamp(110px,13vw,170px) 0 40px}
+.chart canvas{position:absolute;left:0;bottom:0;width:100%;height:136%;touch-action:pan-y}
+.cut{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(191,216,230,.45)}.cut span{position:absolute;left:0;bottom:8px;font-size:.9rem;color:var(--text-2)}
+.pt{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--bruma);box-shadow:0 0 0 6px var(--ink);transition:transform .7s var(--spring);transition-delay:calc(.3s + var(--n)*.16s)}.js .chart:not(.in) .pt{transform:scale(0)}
+.pt b{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:clamp(1rem,1.8vw,1.5rem);letter-spacing:-.03em;text-shadow:0 0 10px var(--ink),0 0 4px var(--ink);transition:opacity .3s}.chart.h .pt:not(.on) b{opacity:.45}.chart.h .on{transform:scale(1.5)}.chart.h .on b{bottom:16px}
+.cap{display:flex;justify-content:space-between;gap:16px;color:var(--text-2);font-size:.95rem;border-top:1px solid var(--line);padding-top:14px;margin-bottom:clamp(44px,6vw,80px);flex-wrap:wrap}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:32px clamp(20px,3vw,48px)}.tools dt{font-size:1.5rem;font-weight:650;letter-spacing:-.03em;margin-bottom:8px}.tools dd{color:var(--text-2);line-height:1.5}
+@media(max-width:860px){.tools{grid-template-columns:1fr 1fr}.med{border-radius:36px}}@media(max-width:440px){.tools{grid-template-columns:1fr}}
 
-  /* Dos caminos · bento (paneles de vidrio) */
-  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.8rem; }
-  @media (max-width: 760px){ .paths { grid-template-columns: 1fr; } }
-  .path { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(2rem, 4vw, 3rem) 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 340px; justify-content: center; transition: opacity .8s var(--ease), transform .55s var(--ease), box-shadow .55s var(--ease), border-color .3s; }
-  .path:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: rgba(255,255,255,.22); }
-  .path.reveal:not(.in):hover { transform: translateY(22px); box-shadow: none; }
-  .path.p1 { background: linear-gradient(165deg, rgba(143,187,212,.20), rgba(143,187,212,.05)); }
-  .path.p2 { background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); }
-  .path h3 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); font-weight: 800; }
-  .path p { color: var(--text-2); font-size: 1rem; max-width: 34ch; }
-  .path .btn { margin-top: 1rem; }
+/* DASS-21 */
+.test{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.test .head{margin:0;position:sticky;top:120px}.test h2{font-size:clamp(2.1rem,4vw,3.3rem)}
+.quiz{perspective:1500px}
+.card{position:relative;border-radius:40px;background:var(--bruma);color:var(--ink);padding:clamp(24px,3.4vw,44px);box-shadow:0 60px 90px -50px rgba(8,22,31,.9);min-height:590px;display:flex;flex-direction:column}
+.card::before,.card::after{content:"";position:absolute;inset:0;border-radius:40px;z-index:-1;background:#6E9FBB;transform:translateY(18px) scale(.95)}.card::after{z-index:-2;background:#416E88;transform:translateY(36px) scale(.9)}
+.quiz{isolation:isolate}
+.prog{display:flex;align-items:center;gap:16px;font-size:.95rem;font-weight:600;color:#26414F}.prog div{flex:1;display:grid;grid-template-columns:repeat(21,1fr);gap:3px;align-items:end;height:22px}.prog i{height:9px;border-radius:3px;background:rgba(25,59,80,.2);transition:height .5s var(--spring),background-color .3s}.prog i.d{background:var(--tinta)}.prog i.n{height:22px;background:var(--tinta)}
+.q{flex:1;display:flex;flex-direction:column;gap:22px;padding-top:26px}
+.q h3{font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.18;min-height:3.6em;display:flex;align-items:center;outline:0}
+.q small{font-size:.95rem;color:#26414F}
+.q.out{transform:translate3d(-40px,0,0);opacity:0;transition:transform .22s ease-in,opacity .2s}.q.back.out{transform:translate3d(40px,0,0)}
+.q.pre{transform:translate3d(56px,0,0);opacity:0}.q.back.pre{transform:translate3d(-56px,0,0)}.q.go{transition:transform .6s var(--ease),opacity .4s}
+.opt{display:grid;gap:10px;margin-top:auto}
+.opt button{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 20px;border:0;border-radius:18px;background:rgba(255,255,255,.6);text-align:left;line-height:1.35;cursor:pointer;transition:background-color .25s,color .25s,transform .5s var(--ease)}
+.opt button::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px rgba(25,59,80,.5) inset;transition:box-shadow .3s var(--ease)}
+@media(hover:hover){.opt button:hover{background:#fff;transform:translateX(6px)}}
+.opt [aria-pressed=true]{background:var(--tinta)!important;color:#fff}.opt [aria-pressed=true]::before{box-shadow:0 0 0 6px var(--bruma) inset}
+.card :focus-visible{outline-color:var(--tinta)}
+.prev{align-self:flex-start;margin:18px 0 -10px;min-height:44px;border:0;background:none;font-weight:600;cursor:pointer;padding:0}.prev[disabled]{visibility:hidden}
+.res h3{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:14px;outline:0}.res p{color:#26414F}
+.ay{margin:22px 0 4px;padding:20px;border-radius:22px;background:var(--ink);color:var(--text)}.ay p{color:var(--text);margin-bottom:14px}
+.lvl{margin:26px 0;display:grid;gap:18px}.lvl div{display:grid;grid-template-columns:1fr auto;gap:8px 12px}.lvl b{font-weight:650}.lvl u{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-decoration:none}.lvl u i{height:12px;border-radius:12px;background:rgba(25,59,80,.16);transform-origin:0 0}.lvl u i.f{background:var(--tinta);animation:fill .6s var(--ease) backwards;animation-delay:calc(.2s + var(--n)*.12s)}@keyframes fill{from{transform:scaleX(0)}}
+.ract{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:22px}.ract button{border:0;background:none;font-weight:600;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.fine{font-size:.875rem;line-height:1.5}
+@media(max-width:860px){.test{grid-template-columns:1fr}.test .head{position:static}.card{border-radius:32px}.card::before,.card::after{border-radius:32px}}
 
-  /* Urgencia (visible, no escondida) */
-  .urgent { border: 1.5px solid var(--accent); background: var(--panel); border-radius: var(--radius); padding: 1.5rem 1.7rem; display: flex; gap: 1.2rem; align-items: flex-start; max-width: 860px; margin: 0 auto; }
-  .urgent .mark { color: var(--accent); flex: none; display: flex; margin-top: 2px; }
-  /* Datos de contacto con iconos */
-  .contact { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .7rem; }
-  .contact li { display: flex; align-items: center; gap: .7rem; font-weight: 600; color: var(--text); font-size: .98rem; }
-  .contact svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
-  .urgent h3 { font-size: 1.15rem; margin-bottom: .35rem; }
-  .urgent p { margin: 0; color: var(--text-2); font-size: .97rem; }
-  .urgent strong { color: var(--text); }
+/* Precios */
+.price{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.star{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:56px;border-radius:40px;padding:clamp(28px,3.6vw,52px);background:linear-gradient(170deg,#3A7391,#1F4C66);overflow:clip;isolation:isolate;box-shadow:0 50px 80px -44px rgba(8,22,31,.9)}
+.star::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;left:var(--px,85%);top:var(--py,0%);margin:-210px;background:radial-gradient(closest-side,rgba(191,216,230,.4),rgba(191,216,230,0));transition:left .5s var(--ease),top .5s var(--ease)}
+.big{font-size:clamp(3.4rem,7.4vw,6.2rem);font-weight:650;line-height:.95;letter-spacing:-.06em;margin:18px 0 12px}
+.star p{color:#DCE9F0;max-width:36ch}
+.rows{border-radius:40px;background:rgba(18,43,58,.92);box-shadow:0 0 0 1px var(--line) inset;padding:8px clamp(22px,3vw,44px)}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:8px 28px;padding:30px 0}.rows li+li{border-top:1px solid var(--line)}
+.rows p{color:var(--text-2);max-width:42ch}.rows .v{text-align:right;font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:650;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}.rows .v span{display:block;font-size:.95rem;font-weight:400;letter-spacing:0;color:var(--text-2);margin-top:4px}
+.rows h3{grid-column:1}.rows p{grid-column:1;grid-row:2/span 2}.rows .v{grid-column:2;grid-row:1/span 2}.rows .txt{grid-column:2;grid-row:3;justify-self:end;align-self:end}
+.back2{position:relative;display:grid;grid-template-columns:1.2fr auto;gap:32px 64px;align-items:center;margin-top:20px;border-radius:40px;padding:clamp(28px,4vw,60px);background:var(--bruma);color:var(--ink);overflow:clip}
+.back2 h3{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.04;letter-spacing:-.04em;margin-bottom:16px;max-width:17ch}.back2 p{max-width:52ch;color:#26414F}.back2 .fine{margin-top:16px}
+.back2 .big{color:var(--tinta);margin:0}.back2 s{color:#3F5A68}.back2 .side{display:grid;gap:8px;justify-items:start}.back2 .btn{margin-top:14px}
+@media(max-width:900px){.price,.back2{grid-template-columns:1fr}}@media(max-width:480px){.rows li{grid-template-columns:1fr}.rows li>*{grid-column:1!important;grid-row:auto!important}.rows .v{text-align:left}.rows .txt{justify-self:start}}
 
-  /* Quién te atiende */
-  .bio-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; margin-top: 1.8rem; }
-  @media (max-width: 820px){ .bio-grid { grid-template-columns: 1fr; } }
-  .portrait { aspect-ratio: 4/5; border-radius: var(--radius-lg); background: linear-gradient(160deg, #2A5670, #17384D); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-2); text-align: center; padding: 1rem; font-size: .92rem; }
-  .creds { list-style: none; padding: 0; margin: 1.2rem 0 0; }
-  .creds li { padding: .7rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
-  .creds li span:last-child { color: var(--text-2); white-space: nowrap; }
-  .awards { margin-top: 1.4rem; font-size: .92rem; color: var(--text-2); }
-  .awards strong { color: var(--text); }
+/* Límites y preguntas */
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px clamp(36px,7vw,112px);align-items:start}.two h2{position:sticky;top:120px;font-size:clamp(2.1rem,4vw,3.3rem)}
+.no{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}.no h3{margin-bottom:10px}.no p{color:var(--text-2)}
+.faq details{border-bottom:1px solid var(--line)}.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.3;cursor:pointer;list-style:none;transition:padding .6s var(--ease)}.faq summary::-webkit-details-marker{display:none}.faq summary:hover{padding-left:12px}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 100% no-repeat;transition:transform .6s var(--ease)}.faq [open] summary::after{transform:rotate(135deg)}
+.faq{interpolate-size:allow-keywords}.faq details::details-content{height:0;overflow:clip;transition:height .6s var(--ease),content-visibility .6s allow-discrete}.faq details[open]::details-content{height:auto}
+.faq p{padding:0 48px 28px 0;color:var(--text-2);max-width:62ch}
+@media(max-width:860px){.two{grid-template-columns:1fr}.two h2{position:static}}@media(max-width:560px){.no{grid-template-columns:1fr;gap:30px}}
 
-  /* Pasos */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 2rem; }
-  @media (max-width: 820px){ .steps { grid-template-columns: 1fr; } }
-  .step { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.8rem; transition: opacity .8s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
-  .step:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
-  .step .num { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--ink); background: var(--accent); width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; margin-bottom: .8rem; }
-  .step h3 { font-size: 1.1rem; }
-  .step p { margin: 0; color: var(--text-2); font-size: .95rem; }
+/* Agendar: el paisaje vuelve, al amanecer */
+.fin{position:relative;isolation:isolate;padding-block:clamp(120px,14vw,210px) clamp(150px,20vw,300px)}
+html:not(.gl) .fin{overflow:clip;background:linear-gradient(180deg,#15303F,#2C5F7C 55%,#6FA3BF)}
+.fin .orb{left:8%;top:auto;bottom:8%;width:clamp(200px,24vw,360px)}.fin .range{height:min(50%,460px)}
+.agenda{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,96px);align-items:start}
+.agenda h2{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:600;letter-spacing:-.045em;line-height:1}.agenda .lead{margin-top:24px;color:#EDF3F6}
+.facts{margin-top:32px;display:grid;gap:12px}.facts li{display:flex;align-items:center;gap:14px;font-weight:500}.facts svg{width:22px;color:var(--bruma)}
+.form{display:grid;gap:18px;border-radius:40px;padding:clamp(24px,3.4vw,44px);background:#F4F8FA;color:var(--ink);box-shadow:0 70px 110px -50px rgba(8,22,31,.9)}
+.form label{display:grid;gap:8px;font-weight:600;font-size:.95rem}.form input{width:100%;min-height:54px;padding:0 18px;border:1.5px solid #A9BECA;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-size:1.05rem;color-scheme:light;transition:border-color .3s,box-shadow .3s}.form input:focus{outline:0;border-color:var(--tinta);box-shadow:0 0 0 4px rgba(143,187,212,.5)}.form input::placeholder{color:#5B7380}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aviso{padding:14px 18px;border-radius:16px;background:var(--bruma);font-size:.95rem;line-height:1.45}
+.slot{border-radius:40px;overflow:clip;background:#fff}.slot iframe{display:block;width:100%;min-height:680px;border:0}
+@media(max-width:860px){.agenda{grid-template-columns:1fr}}@media(max-width:480px){.pair{grid-template-columns:1fr}}
 
-  /* Medición */
-  .measure { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
-  @media (max-width: 820px){ .measure { grid-template-columns: 1fr 1fr; } }
-  .measure .m { background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.3rem; }
-  .measure .m b { color: var(--accent); font-size: 1.05rem; display: block; margin-bottom: .3rem; }
-  .measure .m span { color: var(--text-2); font-size: .9rem; }
+.foot{background:#0F222D;padding-block:64px 40px;color:var(--text-2)}
+.foot .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}.foot h3{font-size:1rem;letter-spacing:-.01em;color:var(--text);margin-bottom:10px}.foot a:not(.brand){display:flex;align-items:center;min-height:44px;text-decoration:none;width:fit-content}.foot a:hover{color:var(--text)}.foot .brand{color:var(--text)}.foot p{max-width:44ch}
+.legal{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:.875rem;max-width:none!important}
+@media(max-width:700px){.foot .cols{grid-template-columns:1fr}}
 
-  /* Precios */
-  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; margin-top: 2rem; }
-  @media (max-width: 960px){ .plans { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 540px){ .plans { grid-template-columns: 1fr; } }
-  .plan { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem 1.7rem; display: flex; flex-direction: column; transition: opacity .8s var(--ease), transform .5s var(--ease), box-shadow .5s var(--ease); }
-  .plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-  .plan.feat { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 0 4px rgba(143,187,212,.1); }
-  .plan h3 { font-size: 1.15rem; margin-bottom: .2rem; }
-  .plan .price { font-size: clamp(1.65rem, 2.3vw, 2.1rem); font-weight: 800; color: var(--text); margin: .5rem 0 .1rem; letter-spacing: -0.03em; }
-  .plan .price small { font-size: .85rem; color: var(--text-2); font-weight: 500; }
-  .plan .desc { color: var(--text-2); font-size: .95rem; margin: .4rem 0 1.4rem; }
-  .plan .btn { margin-top: auto; justify-content: center; }
+.fab{display:none}
+@media(max-width:760px){.fab{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(140%);transition:transform .7s var(--ease)}.fab.on{transform:none}}
 
-  /* Qué no se atiende */
-  .notoffer { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; margin-top: 1.4rem; }
-  @media (max-width: 720px){ .notoffer { grid-template-columns: 1fr; } }
-  .notoffer div { border-left: 2px solid var(--accent); padding-left: 1rem; }
-  .notoffer b { display: block; color: var(--text); }
-  .notoffer p { margin: .2rem 0 0; color: var(--text-2); font-size: .93rem; }
+@media(max-width:999px){
+  .pin{align-items:start}.hgrid{grid-template-columns:1fr;padding-block:128px 120px;gap:120px}.win{width:min(420px,80%);margin-inline:auto}.c1{left:-7%;top:auto;bottom:-13%}
+}
 
-  /* FAQ */
-  details.faq { border-bottom: 1px solid var(--border); }
-  details.faq summary { list-style: none; cursor: pointer; padding: 1.1rem 0; font-weight: 600; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; color: var(--text); }
-  details.faq summary::-webkit-details-marker { display: none; }
-  details.faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
-  details.faq[open] summary::after { transform: rotate(45deg); }
-  details.faq .a { padding: 0 0 1.2rem; color: var(--text-2); max-width: 72ch; }
-
-  /* Agendar */
-  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 3.5rem); align-items: start; margin-top: 1.8rem; }
-  @media (max-width: 820px){ .book-grid { grid-template-columns: 1fr; } }
-  form.book { display: grid; gap: .9rem; }
-  form.book label { font-weight: 600; font-size: .88rem; display: block; margin-bottom: .3rem; color: var(--text); }
-  form.book input, form.book select { width: 100%; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 12px; font-family: var(--f); font-size: 1rem; color: var(--text); background: rgba(255,255,255,.06); }
-  form.book input::placeholder { color: var(--text-2); opacity: .8; }
-  form.book input:focus, form.book select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(143,187,212,.22); }
-  .book .note { font-size: .82rem; color: var(--text-2); }
-  .book-ok { display: none; background: var(--panel-strong); border: 1px solid var(--accent); color: var(--text); padding: 1rem; border-radius: 12px; font-weight: 500; }
-  /* Slot de agenda embebida (Reservo + Webpay) */
-  .book-embed { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: rgba(255,255,255,.04); min-height: 640px; }
-  .book-embed iframe { width: 100%; min-height: 640px; border: 0; display: block; }
-
-  /* Footer */
-  footer.site { background: rgba(0,0,0,.28); color: var(--text-2); padding-block: 3.4rem 2rem; border-top: 1px solid rgba(255,255,255,.08); }
-  footer.site .grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; }
-  @media (max-width: 760px){ footer.site .grid { grid-template-columns: 1fr; } }
-  footer.site .brand { color: var(--text); margin-bottom: .8rem; }
-  footer.site h4 { color: var(--text); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .9rem; }
-  footer.site a { color: var(--text-2); font-size: .93rem; }
-  footer.site a:hover { color: var(--accent); }
-  footer.site p { margin: 0 0 .55rem; }
-  .foot-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 2.5rem; padding-top: 1.4rem; font-size: .8rem; color: #7E94A0; }
-
-  /* Enganche: quienes retoman (−50% + hora prioritaria) */
-  .returning { margin-top: 1.3rem; border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: clamp(1.6rem, 3.5vw, 2.4rem); display: grid; grid-template-columns: 1.4fr .9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; background: linear-gradient(135deg, rgba(143,187,212,.18), rgba(143,187,212,.05)); box-shadow: 0 0 0 4px rgba(143,187,212,.08); }
-  @media (max-width: 760px){ .returning { grid-template-columns: 1fr; } }
-  .ret-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--ink); background: var(--accent); padding: .32rem .85rem; border-radius: 999px; margin-bottom: .9rem; }
-  .returning h3 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 800; margin-bottom: .5rem; }
-  .ret-main p { color: var(--text-2); margin: 0; max-width: 46ch; }
-  .ret-side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; }
-  @media (min-width: 761px){ .ret-side { align-items: flex-end; text-align: right; } }
-  .ret-price { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
-  .ret-price s { color: var(--text-2); font-size: 1.1rem; font-weight: 500; }
-  .ret-price b { color: var(--text); font-size: clamp(2rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.03em; }
-  .ret-price small { color: var(--text-2); font-size: .85rem; font-weight: 500; }
-  .ret-side .btn { width: 100%; justify-content: center; }
-  @media (min-width: 761px){ .ret-side .btn { width: auto; } }
-  .ret-pack { font-size: .92rem; font-weight: 600; color: var(--accent); }
-  .ret-fine { font-size: .76rem; line-height: 1.5; color: var(--text-2); opacity: .85; margin: .95rem 0 0; max-width: 54ch; }
-
-  /* Autoevaluación DASS-21 */
-  .quiz-card { max-width: 760px; margin: 2rem auto 0; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
-  .quiz-scale { font-size: .85rem; color: var(--text-2); margin: 0 0 1.2rem; text-align: center; line-height: 1.5; }
-  .quiz-scale strong, .quiz-scale b { color: var(--text); }
-  .q { padding: 1.1rem 0; border-top: 1px solid var(--border); }
-  .q:first-child { border-top: 0; padding-top: .2rem; }
-  .q-text { margin: 0 0 .7rem; font-weight: 500; color: var(--text); font-size: 1rem; }
-  .q-num { color: var(--accent); font-weight: 700; margin-right: .35rem; }
-  .q-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
-  .q-opts label { position: relative; display: block; }
-  .q-opts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .q-opts span { display: block; text-align: center; padding: .55rem .3rem; border: 1px solid var(--border); border-radius: 10px; font-size: .85rem; color: var(--text-2); transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); cursor: pointer; }
-  .q-opts label:hover span { border-color: rgba(255,255,255,.3); color: var(--text); }
-  .q-opts input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 600; }
-  .q-opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .quiz-actions { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.6rem; flex-wrap: wrap; }
-  .quiz-actions .muted { font-size: .88rem; }
-  .quiz-err { color: #E0975A; font-size: .9rem; margin: .8rem 0 0; display: none; }
-
-  .quiz-results { max-width: 760px; margin: 2rem auto 0; background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1.6rem, 3.5vw, 2.4rem); }
-  .res-head h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: .4rem; }
-  .res-head p { color: var(--text-2); margin: 0; }
-  .res-rows { display: grid; gap: 1.1rem; margin: 1.7rem 0 .4rem; }
-  .res-row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .45rem; }
-  .res-row .nm { font-weight: 600; color: var(--text); }
-  .res-row .sev { font-size: .9rem; font-weight: 700; white-space: nowrap; }
-  .res-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
-  .res-bar i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width .9s var(--ease); }
-  .crisis { border: 1.5px solid #D15A45; background: rgba(209,90,69,.12); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 1.5rem 0; color: var(--text); font-size: .97rem; }
-  .crisis strong { color: #F2C8BE; }
-  .res-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
-  .res-note { font-size: .8rem; color: var(--text-2); margin: 1.3rem 0 0; }
-  .quiz-reset { background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; font-family: var(--f); font-size: .92rem; padding: .5rem; }
-  .quiz-reset:hover { text-decoration: underline; }
-  @media (max-width: 520px){ .q-opts span { font-size: .78rem; padding: .5rem .2rem; } }
-
-  /* CTA flotante: agendar en cualquier scroll */
-  .float-cta { position: fixed; right: 18px; bottom: 18px; z-index: 80; box-shadow: var(--shadow); }
-
-  @media (max-width: 760px){
-    nav.links { display: none; }
-    .menu-btn { display: block; }
-  }
-  @media (prefers-reduced-motion: reduce){ *, html { transition: none !important; animation: none !important; scroll-behavior: auto; } .reveal { opacity: 1 !important; transform: none !important; } }
+/* Entradas: solo movimiento en profundidad, el texto nunca queda oculto */
+.js [data-r]{transform:translateY(60px);transition:transform 1.2s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js [data-r=z]{transform:perspective(1300px) translateY(70px) translateZ(-140px) rotateX(16deg);transform-origin:50% 100%;transition-duration:1.5s}
+.js [data-r].in{transform:none}
+.w{display:inline-block}.js .in .w,.js .w.in{transform:none}
+.js [data-r] .w{transform:translateY(calc(18px + var(--w)*16px));transition:transform 1.2s var(--ease)}.js [data-r].in .w{transform:none}
+.js .ln>span{animation:up 1.3s var(--ease) backwards;animation-delay:calc(.35s + var(--n)*.13s)}@keyframes up{from{transform:translateY(112%)}}
+.js .hero .f{animation:fd 1.1s var(--ease) backwards;animation-delay:calc(.8s + var(--n)*.1s)}@keyframes fd{from{opacity:0;transform:translateY(24px)}}
+.js .win{animation:wi 1.9s var(--ease) .5s backwards}@keyframes wi{from{opacity:0;transform:translate3d(60px,120px,-500px) rotateY(-60deg) rotateX(14deg)}}
+.cut i{font-style:normal}@media(max-width:560px){.cut i{display:none}}
+.fin .range::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:var(--noche);z-index:1}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,.faq details::details-content{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js [data-r] .w{transform:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="r1" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path class="rf" d="M0 500 L0 250 5 247 9 246 16 243 23 237 28 233 34 227 42 223 48 221 60 216 68 210 74 202 81 199 91 196 98 194 105 194 110 190 118 194 125 199 130 207 136 214 142 218 148 219 157 225 165 228 173 233 178 234 183 236 187 241 194 242 199 239 206 240 210 240 223 235 232 233 241 223 248 218 255 212 260 208 269 203 276 193 282 189 288 180 293 174 300 172 307 170 314 171 321 167 330 165 339 169 345 173 349 179 355 183 363 184 374 186 386 188 393 189 400 195 407 205 413 212 419 219 425 224 435 228 443 230 450 235 456 228 462 223 471 221 482 218 488 217 496 216 503 209 508 206 515 205 521 201 528 198 537 197 544 191 549 187 554 183 560 180 570 179 579 180 587 185 593 186 600 189 610 193 622 196 631 197 643 202 651 207 657 212 665 218 671 221 676 226 682 233 690 240 700 236 709 232 715 223 722 216 726 212 732 212 738 206 743 202 750 197 756 195 761 195 765 193 777 190 784 184 794 177 800 170 805 175 810 182 816 186 821 187 827 193 836 197 844 205 850 210 861 213 869 220 882 223 893 223 900 226 911 231 920 233 930 235 937 226 945 217 955 210 965 205 973 203 982 201 986 197 993 192 998 184 1003 178 1010 170 1019 165 1028 161 1038 156 1050 152 1060 150 1068 157 1076 161 1086 164 1093 169 1104 175 1111 178 1119 185 1129 191 1134 198 1142 203 1148 209 1154 211 1160 215 1165 218 1173 222 1180 225 1184 220 1188 212 1195 208 1200 204 1211 199 1219 197 1227 196 1233 195 1242 189 1250 186 1265 180 1276 170 1282 168 1290 168 1300 165 1310 160 1316 162 1321 166 1328 171 1333 174 1341 177 1347 179 1355 182 1363 185 1372 189 1378 195 1387 201 1400 206 1411 211 1419 217 1424 224 1430 230 1434 227 1440 227 1444 221 1448 216 1453 213 1459 210 1465 206 1472 200 1478 200 1485 197 1492 193 1499 188 1507 188 1515 185 1524 185 1530 185 1534 185 1540 188 1544 192 1550 194 1554 200 1557 202 1560 206 1565 207 1570 211 1575 216 1580 216 1584 218 1588 218 1593 215 1596 214 1600 215 L1600 500Z"/><path class="rs" d="M110 190 L105 194 L98 194 L91 196 L81 199 L74 202 L68 210 L60 216 L48 221 L42 223 L34 227 L28 233 L23 237 L16 243 L9 246 L5 247 L0 250 L-23 300 L-72 355 L-83 400 L-132 455 L-143 500 L29 500 L86 448 L63 397 L92 345 L81 293 L116 242ZM330 165 L321 167 L314 171 L307 170 L300 172 L293 174 L288 180 L282 189 L276 193 L269 203 L260 208 L255 212 L248 218 L241 223 L232 233 L223 235 L210 240 L187 292 L138 349 L127 396 L78 453 L67 500 L257 500 L281 444 L280 388 L300 332 L286 277 L329 221ZM560 180 L554 183 L549 187 L544 191 L537 197 L528 198 L521 201 L515 205 L508 206 L503 209 L496 216 L488 217 L482 218 L471 221 L462 223 L456 228 L450 235 L427 288 L378 346 L367 394 L318 452 L307 500 L453 500 L495 447 L479 393 L547 340 L531 287 L567 233ZM800 170 L794 177 L784 184 L777 190 L765 193 L761 195 L756 195 L750 197 L743 202 L738 206 L732 212 L726 212 L722 216 L715 223 L709 232 L700 236 L690 240 L667 292 L618 349 L607 396 L558 453 L547 500 L689 500 L740 445 L732 390 L784 335 L769 280 L800 225ZM1060 150 L1068 157 L1076 161 L1086 164 L1093 169 L1104 175 L1111 178 L1119 185 L1129 191 L1134 198 L1142 203 L1148 209 L1154 211 L1160 215 L1165 218 L1173 222 L1180 225 L1203 280 L1252 340 L1263 390 L1312 450 L1323 500 L1127 500 L1107 442 L1130 383 L1085 325 L1088 267 L1061 208ZM1310 160 L1316 162 L1321 166 L1328 171 L1333 174 L1341 177 L1347 179 L1355 182 L1363 185 L1372 189 L1378 195 L1387 201 L1400 206 L1411 211 L1419 217 L1424 224 L1430 230 L1453 284 L1502 343 L1513 392 L1562 451 L1573 500 L1385 500 L1360 443 L1388 387 L1346 330 L1338 273 L1306 217ZM1530 185 L1534 185 L1540 188 L1544 192 L1550 194 L1554 200 L1557 202 L1560 206 L1565 207 L1570 211 L1575 216 L1580 216 L1584 218 L1588 218 L1593 215 L1596 214 L1600 215 L1623 272 L1672 335 L1683 386 L1732 449 L1743 500 L1612 500 L1577 448 L1607 395 L1564 342 L1569 290 L1531 238Z"/></symbol>
+<symbol id="r2" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path class="rf" d="M0 500 L0 290 6 285 15 283 19 281 25 282 34 280 44 274 52 268 61 266 68 260 76 248 83 240 93 230 102 227 113 221 125 214 140 205 152 214 165 219 172 228 182 233 187 243 194 250 203 257 210 258 219 263 225 267 231 267 239 271 251 277 263 283 270 294 280 300 287 296 294 288 301 284 310 278 319 274 329 275 341 269 350 266 357 257 366 248 371 242 377 237 387 230 397 223 409 218 420 215 426 219 431 225 438 225 443 231 455 231 463 234 471 238 476 246 486 255 491 261 506 273 515 284 524 293 536 298 548 302 560 310 569 300 580 292 591 285 601 282 613 280 622 277 634 270 644 267 652 262 661 257 667 255 675 248 687 241 696 235 709 229 720 225 730 235 740 240 748 246 754 251 763 261 770 266 776 267 781 271 789 275 794 281 802 290 811 295 826 302 836 310 847 313 860 315 871 308 885 303 896 299 913 292 920 283 930 276 940 268 947 260 957 252 968 241 976 233 983 227 990 220 994 211 1003 199 1010 190 1023 195 1034 205 1047 213 1060 217 1072 229 1081 238 1087 244 1096 249 1109 259 1118 267 1125 272 1132 280 1139 288 1144 291 1153 295 1160 300 1169 295 1179 291 1192 286 1202 285 1209 277 1219 271 1226 269 1235 265 1241 254 1249 247 1255 240 1260 231 1267 224 1273 216 1281 212 1290 205 1299 212 1308 219 1323 229 1333 237 1345 241 1352 241 1364 249 1374 252 1385 257 1397 264 1407 274 1415 284 1422 290 1430 293 1435 295 1440 300 1452 298 1465 291 1480 287 1497 281 1508 275 1517 274 1526 265 1533 260 1542 252 1555 244 1562 242 1574 236 1580 230 1586 223 1595 220 1600 220 L1600 500Z"/><path class="rs" d="M140 205 L125 214 L113 221 L102 227 L93 230 L83 240 L76 248 L68 260 L61 266 L52 268 L44 274 L34 280 L25 282 L19 281 L15 283 L6 285 L0 290 L-23 332 L-72 378 L-83 416 L-132 462 L-143 500 L52 500 L120 451 L62 402 L130 352 L106 303 L144 254ZM420 215 L409 218 L397 223 L387 230 L377 237 L371 242 L366 248 L357 257 L350 266 L341 269 L329 275 L319 274 L310 278 L301 284 L294 288 L287 296 L280 300 L257 340 L208 384 L197 420 L148 464 L137 500 L340 500 L398 452 L353 405 L396 358 L392 310 L419 262ZM720 225 L709 229 L696 235 L687 241 L675 248 L667 255 L661 257 L652 262 L644 267 L634 270 L622 277 L613 280 L601 282 L591 285 L580 292 L569 300 L560 310 L537 348 L488 390 L477 424 L428 466 L417 500 L658 500 L687 454 L672 408 L691 362 L684 317 L721 271ZM1010 190 L1023 195 L1034 205 L1047 213 L1060 217 L1072 229 L1081 238 L1087 244 L1096 249 L1109 259 L1118 267 L1125 272 L1132 280 L1139 288 L1144 291 L1153 295 L1160 300 L1183 340 L1232 384 L1243 420 L1292 464 L1303 500 L1114 500 L1051 448 L1084 397 L1035 345 L1056 293 L1007 242ZM1290 205 L1299 212 L1308 219 L1323 229 L1333 237 L1345 241 L1352 241 L1364 249 L1374 252 L1385 257 L1397 264 L1407 274 L1415 284 L1422 290 L1430 293 L1435 295 L1440 300 L1463 340 L1512 384 L1523 420 L1572 464 L1583 500 L1351 500 L1333 451 L1362 402 L1317 352 L1323 303 L1282 254Z"/></symbol>
+<symbol id="r3" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path class="rf" d="M0 500 L0 330 12 326 22 325 29 319 38 319 48 316 55 311 65 311 71 309 78 304 88 301 101 297 114 297 132 287 143 278 154 276 170 270 178 277 184 281 193 294 202 304 210 310 222 317 230 324 236 336 250 339 260 338 269 342 279 347 294 352 310 358 323 359 330 360 340 359 351 352 360 346 371 338 377 325 385 317 392 307 403 293 420 289 433 287 449 284 462 279 476 276 486 268 502 269 520 265 533 268 550 273 560 278 571 288 576 295 584 304 597 311 606 312 614 315 620 318 625 324 631 325 640 330 648 332 653 339 660 350 675 337 698 324 713 315 725 302 737 286 748 273 759 264 770 249 783 228 792 212 799 197 809 187 817 172 831 159 839 142 850 120 859 128 866 132 874 142 887 152 894 165 904 174 912 185 923 192 930 202 938 210 945 222 954 239 962 256 971 274 979 286 985 300 1000 292 1010 286 1018 276 1029 260 1034 254 1042 252 1048 248 1058 240 1068 232 1077 224 1087 213 1096 208 1103 201 1109 195 1120 184 1130 175 1139 185 1152 195 1159 204 1167 211 1184 220 1196 227 1211 240 1225 249 1237 265 1247 277 1260 292 1271 305 1285 321 1302 333 1315 342 1330 350 1340 345 1354 335 1368 331 1380 329 1387 328 1396 326 1404 328 1411 332 1418 325 1423 320 1430 310 1438 297 1445 291 1456 283 1462 277 1470 270 1480 272 1486 272 1493 277 1505 283 1509 285 1516 287 1523 290 1528 297 1534 305 1543 313 1551 315 1563 319 1570 327 1577 331 1588 331 1600 335 L1600 500Z"/><path class="rs" d="M170 270 L154 276 L143 278 L132 287 L114 297 L101 297 L88 301 L78 304 L71 309 L65 311 L55 311 L48 316 L38 319 L29 319 L22 325 L12 326 L0 330 L-23 364 L-72 401 L-83 432 L-132 469 L-143 500 L107 500 L140 462 L86 423 L164 385 L141 347 L168 308ZM520 265 L502 269 L486 268 L476 276 L462 279 L449 284 L433 287 L420 289 L403 293 L392 307 L385 317 L377 325 L371 338 L360 346 L351 352 L340 359 L330 360 L307 388 L258 419 L247 444 L198 475 L187 500 L444 500 L448 461 L469 422 L486 382 L486 343 L522 304ZM850 120 L839 142 L831 159 L817 172 L809 187 L799 197 L792 212 L783 228 L770 249 L759 264 L748 273 L737 286 L725 302 L713 315 L698 324 L675 337 L660 350 L637 380 L588 413 L577 440 L528 473 L517 500 L792 500 L792 437 L769 373 L822 310 L803 247 L852 183ZM1130 175 L1139 185 L1152 195 L1159 204 L1167 211 L1184 220 L1196 227 L1211 240 L1225 249 L1237 265 L1247 277 L1260 292 L1271 305 L1285 321 L1302 333 L1315 342 L1330 350 L1353 380 L1402 413 L1413 440 L1462 473 L1473 500 L1225 500 L1188 446 L1195 392 L1167 338 L1173 283 L1131 229ZM1470 270 L1480 272 L1486 272 L1493 277 L1505 283 L1509 285 L1516 287 L1523 290 L1528 297 L1534 305 L1543 313 L1551 315 L1563 319 L1570 327 L1577 331 L1588 331 L1600 335 L1623 368 L1672 404 L1683 434 L1732 470 L1743 500 L1560 500 L1493 462 L1519 423 L1497 385 L1514 347 L1463 308Z"/><path class="rk" d="M799 197 L809 187 L817 172 L831 159 L839 142 L850 120 L859 128 L866 132 L874 142 L887 152 L894 165 L904 174 L912 185 L923 192 L930 202 L938 210 L919 264 L899 195 L879 252 L859 198 L839 263 L819 195ZM1042 252 L1048 248 L1058 240 L1068 232 L1077 224 L1087 213 L1096 208 L1103 201 L1109 195 L1120 184 L1130 175 L1139 185 L1152 195 L1159 204 L1167 211 L1184 220 L1196 227 L1211 240 L1225 249 L1199 287 L1173 238 L1147 288 L1121 239 L1094 299 L1068 239Z"/></symbol>
+<symbol id="r4" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice"><path class="rf" d="M0 500 L0 300 11 307 22 314 36 320 57 328 69 334 84 337 93 340 101 344 118 347 130 352 141 358 150 366 158 368 170 368 179 371 190 375 199 375 213 377 226 375 243 373 256 371 278 369 291 363 307 358 320 353 329 348 336 345 344 341 353 333 361 328 373 323 380 320 388 326 398 333 413 343 427 351 440 360 459 366 484 372 503 375 511 382 523 386 533 389 548 393 565 401 580 405 589 409 600 410 615 407 628 402 639 395 651 388 661 384 677 378 691 376 712 375 728 369 739 366 748 363 755 357 772 356 786 352 800 351 820 350 832 357 846 361 857 367 863 373 876 379 889 387 900 391 916 397 939 402 957 405 976 412 999 416 1013 418 1023 418 1038 422 1050 425 1059 423 1068 419 1080 415 1090 408 1102 404 1116 400 1129 396 1139 391 1149 387 1161 381 1181 376 1196 371 1208 366 1215 359 1228 352 1240 345 1254 349 1265 352 1273 356 1286 363 1294 369 1303 373 1308 378 1316 382 1332 383 1346 387 1359 390 1373 394 1382 395 1398 399 1408 398 1420 400 1428 392 1436 387 1448 377 1458 369 1465 362 1473 355 1485 350 1497 342 1511 338 1521 334 1538 331 1551 327 1560 323 1571 321 1586 316 1600 310 L1600 500Z"/><path class="rs" d="M380 320 L373 323 L361 328 L353 333 L344 341 L336 345 L329 348 L320 353 L307 358 L291 363 L278 369 L256 371 L243 373 L226 375 L213 377 L199 375 L190 375 L167 400 L118 428 L107 450 L58 478 L47 500 L282 500 L360 470 L328 440 L359 410 L336 380 L380 350ZM820 350 L800 351 L786 352 L772 356 L755 357 L748 363 L739 366 L728 369 L712 375 L691 376 L677 378 L661 384 L651 388 L639 395 L628 402 L615 407 L600 410 L577 428 L528 448 L517 464 L468 484 L457 500 L713 500 L785 475 L746 450 L802 425 L777 400 L824 375ZM1240 345 L1254 349 L1265 352 L1273 356 L1286 363 L1294 369 L1303 373 L1308 378 L1316 382 L1332 383 L1346 387 L1359 390 L1373 394 L1382 395 L1398 399 L1408 398 L1420 400 L1443 420 L1492 442 L1503 460 L1552 482 L1563 500 L1331 500 L1270 474 L1310 448 L1263 422 L1275 397 L1239 371Z"/></symbol>
+<defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0D9C6"/><stop offset="1" stop-color="#D2B094"/></linearGradient><linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#356B89"/><stop offset=".55" stop-color="#193B50"/></linearGradient><linearGradient id="pe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3B5B6C"/><stop offset=".5" stop-color="#152732"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 850 376"><circle cx="455.66" cy="129.76" r="32.5" fill="#8FBBD4"/><g fill="currentColor"><path d="M0 0H287.79L263.54 42H123V245.42A23.58 23.58 0 0 0 167 257.21L315.5 0L482.93 290H81V42H0Z"/><path fill-rule="evenodd" d="M510.64 290L469.52 218.76L530 114L590.48 218.76L660.78 97A50 50 0 0 1 704.09 72L850 72L850 312A64 64 0 0 1 786 376L617.91 376L642.16 334L786 334A22 22 0 0 0 808 312L808 290ZM693.69 124A20 20 0 0 1 711.01 114L808 114L808 248L662.98 248A23.6 23.6 0 0 1 642.54 212.6Z"/></g></symbol>
+<symbol id="go" viewBox="0 0 20 20"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M17 10.5V7.5A1.5 1.5 0 0 0 15.500 6h-11A1.500 1.500 0 0 0 3 7.500v9A1.500 1.500 0 0 0 4.500 18h11a1.500 1.500 0 0 0 1.500-1.500v-3l4 3.500V7z" fill="currentColor"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm6-3a6 6 0 0 1-12 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/></symbol>
+<symbol id="end" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.600-7-11a7 7 0 0 1 14 0c0 5.400-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.500" fill="currentColor"/></symbol>
+<symbol id="p1" viewBox="0 0 200 220"><path d="M12 220c0-52 34-82 88-82s88 30 88 82z" fill="url(#ro)"/><path d="M100 138c54 0 88 30 88 82h-62c4-34-4-62-26-82z" fill="#122D3D"/><path d="M80 112h40v36c0 12-40 12-40 0z" fill="#C9A98F"/><path d="M100 112h20v36c0 6-10 9-20 9z" fill="#B3917A"/><ellipse cx="100" cy="82" rx="37" ry="44" fill="url(#sk)"/><path d="M100 38c22 0 37 20 37 44s-15 44-37 44c14-22 16-62 0-88z" fill="#CBAA90"/><path d="M61 82c-6-40 14-58 40-58s46 18 38 58c-3-18-10-26-22-30-20 6-42 2-50 6-4 6-5 14-6 24z" fill="url(#pe)"/></symbol>
+<symbol id="p2" viewBox="0 0 200 220"><path d="M14 220c0-50 34-78 86-78s86 28 86 78z" fill="#DCE9F0"/><path d="M100 142c52 0 86 28 86 78h-60c4-32-4-58-26-78z" fill="#C3D7E2"/><path d="M52 92c0-44 20-66 48-66s48 22 48 66c0 30 6 50 10 62H42c4-12 10-32 10-62z" fill="#3B2C28"/><path d="M82 112h36v34c0 12-36 12-36 0z" fill="#A9826A"/><ellipse cx="100" cy="86" rx="34" ry="42" fill="#C49C82"/><path d="M100 44c20 0 34 19 34 42s-14 42-34 42c12-22 14-60 0-84z" fill="#B28A71"/><path d="M64 80c4-26 18-36 38-36 18 0 32 12 34 36-20-4-36-12-44-24-6 12-16 20-28 24z" fill="#3B2C28"/></symbol>
+</svg>
 
-<header class="site">
-  <div class="wrap nav">
-    <div class="brand">
-      <!-- Monograma provisional: dos cerros y un sol (la marca real llega en SVG) -->
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="15" r="6" fill="#8FBBD4"/>
-        <path d="M2 34L14 16l8 11 5-7 11 14H2z" fill="#EDF3F6"/>
-      </svg>
-      Timing
-    </div>
-    <nav class="links">
-      <a href="#atencion">Atención</a>
-      <a href="#quien">Quién te atiende</a>
-      <a href="#test">Autoevaluación</a>
-      <a href="#precios">Precios</a>
-      <a href="#faq">Preguntas</a>
-      <a href="#agendar" class="btn btn-solid btn-sm">Agendar una hora</a>
-    </nav>
-    <button class="menu-btn" aria-label="Menú"><span></span><span></span><span></span></button>
-  </div>
-</header>
+<canvas id="world" aria-hidden="true"></canvas>
+<header class="top" id="top"><div class="bar">
+  <a class="brand" href="#inicio"><svg viewBox="0 0 483.55 290" aria-hidden="true"><circle id="lsun" cx="307.59" cy="129.76" r="32.5" fill="#8FBBD4"/><path d="M167.43 0L334.86 290H0ZM381.93 114L483.55 290H362.58L321.45 218.76Z" fill="currentColor"/></svg>Timing</a>
+  <nav class="links" id="links" aria-label="Principal"><a href="#atencion">Atención</a><a href="#quien">Quién te atiende</a><a href="#test">Autoevaluación</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a></nav>
+  <a class="btn luz" href="#agendar">Agendar</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
 
-<!-- Hero centrado: banner estilo Apple -->
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Terapia psicológica online · Chile</span>
-    <h1>Un psicólogo clínico, cuando lo necesites.</h1>
-    <p class="sub">Atención individual para adultos, en videollamada, en todo Chile. La primera conversación es gratis.</p>
-    <div class="hero-actions">
-      <a href="#agendar" class="btn btn-solid">Agendar una hora</a>
-      <a href="#atencion" class="link-arrow">Cómo funciona</a>
-    </div>
-    <span class="free">Primera conversación sin costo · 20 min</span>
-
-    <!-- Tarjeta ilustrativa de videollamada (no es una foto real) -->
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hv-screen">
-        <span class="hv-badge"><span class="hv-dot"></span> Sesión segura · cifrada</span>
-        <div class="hv-avatar">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="20" cy="15" r="6" fill="#8FBBD4"/>
-            <path d="M2 34L14 16l8 11 5-7 11 14H2z" fill="#193B50"/>
-          </svg>
-        </div>
-        <div class="hv-self">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" fill="#44565F"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="#44565F"/></svg>
-        </div>
-      </div>
-      <div class="hv-bar">
-        <span class="hv-ctrl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg></span>
-        <span class="hv-ctrl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></span>
-        <span class="hv-ctrl end"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85a1 1 0 0 1-1.39-.03L.29 13.08a1 1 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67a1 1 0 0 1 0 1.41l-2.5 2.46a1 1 0 0 1-1.39.03 12.6 12.6 0 0 0-2.66-1.85.998.998 0 0 1-.56-.9v-3.1A16.9 16.9 0 0 0 12 9z"/></svg></span>
-      </div>
+<section class="hero" id="inicio"><div class="pin">
+  <div class="scene" aria-hidden="true">
+    <svg class="stars" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice"><circle cx="493" cy="165" r="1" opacity="0.75"/><circle cx="821" cy="255" r="1.2" opacity="0.35"/><circle cx="146" cy="20" r="2" opacity="0.75"/><circle cx="602" cy="419" r="1" opacity="0.35"/><circle cx="1075" cy="284" r="1.6" opacity="0.5"/><circle cx="363" cy="64" r="1.6" opacity="0.35"/><circle cx="62" cy="338" r="1.6" opacity="0.5"/><circle cx="406" cy="94" r="1.6" opacity="0.5"/><circle cx="1294" cy="384" r="1.6" opacity="0.35"/><circle cx="1250" cy="182" r="2" opacity="0.75"/><circle cx="519" cy="101" r="1.2" opacity="0.5"/><circle cx="583" cy="55" r="1.6" opacity="0.35"/><circle cx="607" cy="303" r="1.6" opacity="0.75"/><circle cx="409" cy="221" r="2" opacity="0.75"/><circle cx="600" cy="230" r="2" opacity="0.35"/><circle cx="487" cy="166" r="1.6" opacity="0.35"/><circle cx="176" cy="33" r="2" opacity="0.75"/><circle cx="584" cy="275" r="2" opacity="0.75"/><circle cx="712" cy="84" r="1.2" opacity="0.35"/><circle cx="855" cy="113" r="2" opacity="0.5"/><circle cx="386" cy="192" r="2" opacity="0.75"/><circle cx="1215" cy="174" r="1.2" opacity="0.5"/><circle cx="216" cy="41" r="1.2" opacity="0.5"/><circle cx="1577" cy="308" r="1.2" opacity="0.35"/><circle cx="688" cy="100" r="1.6" opacity="0.5"/><circle cx="62" cy="31" r="1.6" opacity="0.75"/><circle cx="179" cy="156" r="1.6" opacity="0.35"/><circle cx="671" cy="157" r="1.6" opacity="0.35"/><circle cx="1345" cy="220" r="1" opacity="0.5"/><circle cx="1275" cy="108" r="2" opacity="0.5"/><circle cx="289" cy="138" r="2" opacity="0.75"/><circle cx="335" cy="179" r="1" opacity="0.5"/><circle cx="101" cy="242" r="1.2" opacity="0.5"/><circle cx="752" cy="158" r="1" opacity="0.5"/><circle cx="434" cy="227" r="1.2" opacity="0.35"/><circle cx="131" cy="41" r="1" opacity="0.75"/><circle cx="355" cy="314" r="1.2" opacity="0.75"/><circle cx="93" cy="289" r="2" opacity="0.75"/><circle cx="520" cy="174" r="1" opacity="0.35"/><circle cx="1093" cy="159" r="2" opacity="0.75"/><circle cx="420" cy="254" r="1.2" opacity="0.35"/><circle cx="908" cy="220" r="2" opacity="0.35"/><circle cx="458" cy="225" r="2" opacity="0.35"/><circle cx="1335" cy="229" r="1.2" opacity="0.5"/><circle cx="394" cy="26" r="1" opacity="0.5"/><circle cx="528" cy="134" r="1.2" opacity="0.35"/><circle cx="864" cy="143" r="1.2" opacity="0.5"/><circle cx="115" cy="171" r="1" opacity="0.75"/><circle cx="835" cy="344" r="1" opacity="0.5"/><circle cx="803" cy="57" r="2" opacity="0.35"/><circle cx="1182" cy="94" r="1.6" opacity="0.5"/><circle cx="1355" cy="251" r="1.6" opacity="0.5"/><circle cx="1091" cy="120" r="1.6" opacity="0.5"/><circle cx="813" cy="264" r="1" opacity="0.5"/></svg>
+    <div class="orb" data-z="-.1" data-m="10"><div class="halo"></div><div class="sun"></div></div>
+    <div class="range">
+      <div class="rise" style="--n:1"><svg class="ridge r1" data-z=".04" data-m="8"><use href="#r1"/></svg></div>
+      <div class="rise" style="--n:2"><svg class="ridge r2" data-z=".09" data-m="14"><use href="#r2"/></svg></div>
+      <div class="rise" style="--n:3"><svg class="ridge r3" data-z=".15" data-m="24"><use href="#r3"/></svg></div>
     </div>
   </div>
-</section>
-
-<!-- Credibilidad verificable -->
-<div class="trust">
-  <div class="wrap">
-    <div><div class="n">+2.000</div><small>atenciones por telemedicina en ACHS Salud (2025–2026)</small></div>
-    <div><div class="n">100% online</div><small>por videollamada, desde Arica a Punta Arenas</small></div>
-    <div><div class="n">Se mide</div><small>cada proceso con instrumentos clínicos, no con sensaciones</small></div>
-  </div>
-</div>
-
-<!-- Dos caminos · bento -->
-<section>
-  <div class="wrap">
-    <div class="center">
-      <h2 class="title">¿Qué estás buscando?</h2>
-    </div>
-    <div class="paths">
-      <div class="path p1">
-        <h3>Atención para ti</h3>
-        <p>Psicoterapia individual para adultos, por videollamada. Agendas, pagas y recibes el enlace. Simple.</p>
-        <a href="#atencion" class="btn btn-solid">Ver atención online</a>
-      </div>
-      <div class="path p2">
-        <h3>Para empresas</h3>
-        <p>Timing desarrolla programas de salud mental para empresas y comunidades educativas, con respaldo de innovación.</p>
-        <a href="#empresas" class="btn btn-outline">Línea organizacional</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Urgencia: visible -->
-<section class="alt" style="padding-block:clamp(2rem,4vw,2.5rem)">
-  <div class="wrap">
-    <div class="urgent">
-      <span class="mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg></span>
-      <div>
-        <h3>Esto no es un servicio de urgencias</h3>
-        <p>Si estás en riesgo vital o pensando en hacerte daño, llama ahora a <strong>SAMU 131</strong> o a <strong>Salud Responde 600 360 7777</strong> (gratis, 24 horas). La atención en Timing se agenda con anticipación y no reemplaza una urgencia.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Atención online -->
-<section id="atencion">
-  <div class="wrap">
-    <div class="center">
-      <span class="kicker">Atención online</span>
-      <h2 class="title">Cómo funciona una sesión</h2>
-      <p class="big">Terapia 100% por videollamada. Sesiones de 50 minutos. No instalas nada: te llega un enlace al confirmar y entras desde el navegador.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><h3>Agendas y pagas</h3><p>Eliges día y hora disponibles y pagas en el mismo paso. Recibes la boleta.</p></div>
-      <div class="step"><span class="num">2</span><h3>Recibes el enlace</h3><p>Te llega el enlace de la videollamada y recordatorios por correo y WhatsApp.</p></div>
-      <div class="step"><span class="num">3</span><h3>Nos vemos</h3><p>Sesión de 50 minutos desde donde estés, en Chile o fuera del país.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Quién te atiende -->
-<section id="quien" class="alt">
-  <div class="wrap">
-    <span class="kicker">Quién te atiende</span>
-    <h2 class="title">Nicolás Castro Rodríguez</h2>
-    <div class="bio-grid">
-      <div class="portrait">Tu foto real aquí<br><small>(luz natural, encuadre amplio)</small></div>
-      <div>
-        <p class="big">Psicólogo clínico, titulado en 2021. Desde marzo de 2025 atiende por telemedicina en ACHS Salud Santiago, con más de 2.000 atenciones acumuladas. Todas sus sesiones son por videollamada.</p>
-        <ul class="creds">
-          <li><span>Licenciado y título de Psicólogo</span><span>U. de La Serena · 2021</span></li>
-          <li><span>Diplomado en Neuropsicología</span><span>PUC · 2022</span></li>
-          <li><span>Curso de neuropsicología y cognición</span><span>PUC · 2021</span></li>
-          <li><span>Evaluación neuropsicológica de personas mayores</span><span>PUC · 2021</span></li>
-        </ul>
-        <p class="awards"><strong>Respaldo de innovación:</strong> incubación IncubaUC (Centro de Innovación UC, 2023), Top 100 Desafío Emprendedor Banco de Chile y financiamiento CORFO Semilla Inicia. La tecnología es prueba de rigor; la atención es humana.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- La terapia se mide -->
-<section class="dark">
-  <div class="wrap">
-    <div class="center">
-      <span class="kicker">La terapia se mide</span>
-      <h2 class="title">Vas a ver tu avance en datos</h2>
-      <p class="big">Casi ningún perfil lo ofrece: acá cada proceso se mide con instrumentos clínicos. No se promete un resultado, se observa el cambio sesión a sesión.</p>
-    </div>
-    <div class="measure">
-      <div class="m"><b>ORS</b><span>Medida de resultado en todas las sesiones.</span></div>
-      <div class="m"><b>DASS-21</b><span>Evaluación de ansiedad, depresión y estrés.</span></div>
-      <div class="m"><b>8 sesiones</b><span>Protocolo breve estructurado con medición.</span></div>
-      <div class="m"><b>CIE-11</b><span>Codificación diagnóstica estándar.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- Autoevaluación DASS-21 (enganche) -->
-<section id="test">
-  <div class="wrap center">
-    <span class="kicker">Autoevaluación · gratis y anónima</span>
-    <h2 class="title">¿Cómo has estado esta última semana?</h2>
-    <p class="big">Responde el DASS-21, el mismo cuestionario validado que uso en consulta para estimar niveles de depresión, ansiedad y estrés. Toma unos 3 minutos y se calcula en tu navegador. No es un diagnóstico: es un punto de partida.</p>
-  </div>
-  <div class="wrap">
-    <div class="quiz-card" id="dassCard">
-      <p class="quiz-scale">Pensando en la <strong>última semana</strong>, marca cuánto se aplicó a ti cada frase.<br><b>No</b> · <b>Un poco</b> · <b>Bastante</b> · <b>Mucho</b></p>
-      <div id="dassForm"></div>
-      <p class="quiz-err" id="dassErr"></p>
-      <div class="quiz-actions">
-        <button type="button" id="dassSubmit" class="btn btn-solid">Ver mis resultados</button>
-        <span class="muted" id="dassProgress">0 / 21 respondidas</span>
-      </div>
-    </div>
-    <div class="quiz-results" id="dassResults" hidden></div>
-  </div>
-</section>
-
-<!-- Precios -->
-<section id="precios">
-  <div class="wrap">
-    <div class="center">
-      <span class="kicker">Precios</span>
-      <h2 class="title">Valores claros, sin letra chica</h2>
-      <p class="big">El precio está a la vista porque es lo primero que necesitas saber. Pago con débito, crédito o transferencia, y boleta al instante.</p>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Primera conversación</h3>
-        <div class="price">Gratis <small>· 20 min</small></div>
-        <p class="desc">Nos conocemos, me cuentas qué buscas y vemos si puedo ayudarte. Sin compromiso.</p>
-        <a href="#agendar" class="btn btn-outline">Agendar</a>
-      </div>
-      <div class="plan feat">
-        <h3>Sesión individual</h3>
-        <div class="price">$35.000 <small>CLP · 50 min</small></div>
-        <p class="desc">Psicoterapia por videollamada. Agenda flexible y recordatorios para no perder la hora.</p>
-        <a href="#agendar" class="btn btn-solid">Agendar</a>
-      </div>
-      <div class="plan">
-        <h3>Intervención breve</h3>
-        <div class="price">8 sesiones <small>· con medición</small></div>
-        <p class="desc">Proceso estructurado con instrumentos de resultado. Valor del paquete a definir contigo.</p>
-        <a href="#agendar" class="btn btn-outline">Consultar</a>
-      </div>
-      <div class="plan">
-        <h3>Evaluación neuropsicológica</h3>
-        <div class="price">$140.000 <small>· 5 sesiones</small></div>
-        <p class="desc">Diagnóstico especializado de neurodivergencia —TDAH y autismo—, con evaluación e informe. Proceso de 5 sesiones.</p>
-        <a href="#agendar" class="btn btn-outline">Consultar</a>
-      </div>
-    </div>
-
-    <!-- Enganche: quienes retoman, $10.000 la sesión dentro del pack mensual de 3 -->
-    <div class="returning">
-      <div class="ret-main">
-        <span class="ret-badge">Para quienes vuelven</span>
-        <h3>Si ya te atendiste conmigo, retomar cuesta tan solo $10.000 la sesión</h3>
-        <p>Hora prioritaria en la agenda y continuidad de tu proceso: seguimos donde lo dejamos, con tu historia y tus mediciones.</p>
-        <p class="ret-fine">Precio por sesión dentro del pack mensual de 3 sesiones ($30.000 en total). Las agendas cuando quieras, sin vencimiento. Válido para personas que ya tuvieron sesiones conmigo.</p>
-      </div>
-      <div class="ret-side">
-        <div class="ret-price"><s>$35.000</s><b>$10.000</b><small>por sesión</small></div>
-        <span class="ret-pack">$30.000 el pack de 3</span>
-        <a href="#agendar" class="btn btn-solid">Retomar mi proceso</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Qué no se atiende -->
-<section class="alt">
-  <div class="wrap">
-    <span class="kicker">Para que llegues informado</span>
-    <h2 class="title">Qué no incluye esta atención</h2>
-    <div class="notoffer">
-      <div><b>Urgencias y crisis</b><p>No es un servicio de urgencia. Ante riesgo vital, SAMU 131 o Salud Responde 600 360 7777.</p></div>
-      <div><b>Recetas de fármacos</b><p>Un psicólogo no prescribe. Si hace falta, se coordina derivación a psiquiatría.</p></div>
-      <div><b>Atención presencial</b><p>Por decisión de modelo, toda la atención es online: así se llega a todo Chile con la misma agenda.</p></div>
-      <div><b>Peritajes o informes para tribunales</b><p>No se realizan en esta línea de atención.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap" style="max-width:820px">
-    <div class="center">
-      <span class="kicker">Preguntas frecuentes</span>
-      <h2 class="title">Antes de agendar</h2>
-    </div>
-    <details class="faq" open><summary>¿Cuánto cuesta y cuánto dura?</summary><div class="a">La sesión individual cuesta $35.000 y dura 50 minutos. La primera conversación para conocernos es gratis y dura unos 20 minutos.</div></details>
-    <details class="faq"><summary>¿Puedo pedir reembolso a mi isapre o Fonasa?</summary><div class="a">Depende de tu previsión y de la verificación de registro como prestador. Escríbeme antes de agendar y te confirmo si aplica y qué documento necesitas.</div></details>
-    <details class="faq"><summary>¿Cómo es la videollamada?</summary><div class="a">Entras desde el navegador con el enlace que te llega al confirmar. No necesitas instalar ninguna aplicación.</div></details>
-    <details class="faq"><summary>¿Es confidencial?</summary><div class="a">Sí. Lo que conversamos está protegido por secreto profesional. El motivo de consulta no entra a ninguna herramienta de análisis.</div></details>
-    <details class="faq"><summary>¿Qué pasa si necesito cancelar?</summary><div class="a">Puedes reprogramar avisando con al menos 24 horas de anticipación, sin costo.</div></details>
-    <details class="faq"><summary>¿Atiendes fuera de Chile?</summary><div class="a">Sí, también a chilenos en el extranjero, por videollamada.</div></details>
-  </div>
-</section>
-
-<!-- Agendar -->
-<section id="agendar" class="alt">
-  <div class="wrap book-grid">
+  <div class="wrap hgrid">
     <div>
-      <span class="kicker">Agendar</span>
-      <h2 class="title">Reserva tu hora</h2>
-      <p class="big">Déjame tus datos y coordinamos. Muy pronto vas a poder elegir día y hora y pagar en el mismo paso, de forma segura con <strong>Webpay</strong>.</p>
-      <ul class="contact">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> hola@timing.cl</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Lun a Vie · agenda según disponibilidad</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Online, en todo Chile</li>
-      </ul>
+      <h1><span class="ln"><span style="--n:0">Un psicólogo</span></span> <span class="ln"><span style="--n:1">clínico, cuando</span></span> <span class="ln"><span style="--n:2">lo necesites.</span></span></h1>
+      <p class="lead f" style="--n:0">Terapia individual para adultos, por videollamada, en todo Chile. La primera conversación es gratis.</p>
+      <div class="acts f" style="--n:1"><a class="btn luz" href="#agendar">Agendar una hora <svg aria-hidden="true"><use href="#go"/></svg></a><a class="txt" href="#atencion">Cómo funciona</a></div>
+      <p class="free f" style="--n:2">Primera conversación sin costo, 20 minutos</p>
     </div>
-    <div>
-      <!-- Slot para insertar la agenda de Reservo (pago Webpay). Al pegar la URL en el script, reemplaza al formulario. -->
-      <div class="book-embed" id="bookEmbed" hidden></div>
-      <form class="book" id="bookForm" novalidate>
-        <div><label for="n">Nombre</label><input id="n" name="n" type="text" required></div>
-        <div><label for="e">Correo</label><input id="e" name="e" type="email" required></div>
-        <div><label for="p">Teléfono</label><input id="p" name="p" type="tel" required></div>
-        <div><label for="t">Motivo (en una línea)</label><input id="t" name="t" type="text" placeholder="Ej: ansiedad, estrés laboral, un cambio difícil"></div>
-        <button type="submit" class="btn btn-solid">Solicitar hora</button>
-        <p class="note">Agenda con pago en línea (Webpay) en integración. Por ahora déjame tus datos y coordinamos; te pido lo mínimo.</p>
-        <div class="book-ok" id="bookOk">Listo. Recibí tu solicitud (demo). Te escribo para coordinar día y hora.</div>
+    <div class="stage" id="stage" aria-hidden="true"><div class="win" id="win">
+      <div class="frame"></div>
+      <div class="figb"><img src="nicolas.webp" width="773" height="773" alt="" fetchpriority="high"></div>
+      <div class="ctl dock"><span><svg viewBox="0 0 24 24"><use href="#mic"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#cam"/></svg></span><span class="fin2"><svg viewBox="0 0 24 24"><use href="#end"/></svg></span></div>
+      <div class="chip c1"><svg viewBox="0 0 24 24"><use href="#clk"/></svg>Sesión de 50 minutos</div>
+      <div class="self"><svg viewBox="0 0 200 220"><use href="#p2"/></svg></div>
+    </div></div>
+  </div>
+  <div class="scene" style="z-index:0;pointer-events:none" aria-hidden="true"><div class="range"><div class="rise" style="--n:4"><svg class="ridge r4" data-z=".26" data-m="40"><use href="#r4"/></svg></div></div></div>
+</div></section>
+
+<main id="main">
+
+<section class="trust" aria-label="Credibilidad"><ul class="wrap">
+  <li><b>+2.000</b>atenciones por telemedicina en ACHS Salud (2025–2026)</li>
+  <li><b>100% online</b>por videollamada, desde Arica a Punta Arenas</li>
+  <li><b>Se mide</b>cada proceso con instrumentos clínicos, no con sensaciones</li>
+</ul></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head" data-r><h2>¿Qué estás buscando?</h2></div>
+  <div class="duo" data-r="z">
+    <article class="way a"><div><h3>Atención para ti</h3><p>Psicoterapia individual para adultos, por videollamada. Agendas, pagas y recibes el enlace. Simple.</p></div>
+      <a class="btn luz" href="#atencion">Ver atención online <svg aria-hidden="true"><use href="#go"/></svg></a>
+      <div class="art" id="cerro" aria-hidden="true"></div></article>
+    <article class="way b"><div><h3>Para empresas</h3><p>Timing desarrolla programas de salud mental para empresas y comunidades educativas, con respaldo de innovación.</p></div>
+      <a class="btn bor" href="#agendar">Conversemos <svg aria-hidden="true"><use href="#go"/></svg></a>
+      <div class="art" id="torres" aria-hidden="true"></div></article>
+  </div>
+  <aside class="sos" data-r aria-label="Urgencias"><div><h3>Esto no es un servicio de urgencias</h3><p>Si estás en riesgo vital o pensando en hacerte daño, llama ahora. La atención en Timing se agenda con anticipación y no reemplaza una urgencia.</p></div>
+    <div class="tels"><a class="tel" href="tel:*4141"><b>*4141</b><span>Prevención del suicidio</span></a><a class="tel" href="tel:131"><b>131</b><span>SAMU, urgencia vital</span></a><a class="tel" href="tel:6003607777"><b>600 360 7777</b><span>Salud Responde</span></a></div></aside>
+</div></section>
+
+<section class="sec" id="atencion" style="padding-top:0"><div class="wrap">
+  <div class="head" data-r><h2>Cómo funciona una sesión</h2><p class="lead">Terapia 100% por videollamada. Sesiones de 50 minutos. No instalas nada: te llega un enlace al confirmar y entras desde el navegador.</p></div>
+  <div class="pile" id="pile">
+    <article class="sheet s0" style="--i:0"><div><h3>Agendas y pagas</h3><p>Eliges día y hora disponibles y pagas en el mismo paso. Recibes la boleta.</p></div>
+      <div class="demo" aria-hidden="true"><div class="t">Jueves <span>Ejemplo</span></div><div class="slots"><span class="x">10:00</span><span>11:00</span><span>12:00</span><span>16:00</span><span class="o">17:00</span><span class="x">18:00</span></div><div class="pay"><span>Sesión individual</span><span>$35.000</span></div></div></article>
+    <article class="sheet s1" style="--i:1"><div><h3>Recibes el enlace</h3><p>Te llega el enlace de la videollamada y recordatorios por correo y WhatsApp.</p></div>
+      <div class="demo" aria-hidden="true"><div class="t">Mensajes <span>Ejemplo</span></div><div class="msg"><b>Tu hora está confirmada</b>Jueves a las 17:00, por videollamada.</div><div class="msg l"><b>Entrar a la sesión</b>Se abre en tu navegador</div><div class="msg" style="margin:0">Te recordamos: es mañana a las 17:00.</div></div></article>
+    <article class="sheet s2" style="--i:2"><div><h3>Nos vemos</h3><p>Sesión de 50 minutos desde donde estés, en Chile o fuera del país.</p></div>
+      <div class="demo call" aria-hidden="true"><div class="view"><img src="nicolas.webp" width="773" height="773" alt="" class="fig" loading="lazy"></div><div class="ctl" style="background:none;padding:12px 0 4px"><span><svg viewBox="0 0 24 24"><use href="#mic"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#cam"/></svg></span><span class="fin2"><svg viewBox="0 0 24 24"><use href="#end"/></svg></span></div></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="quien" style="padding-top:0"><div class="wrap bio">
+  <div class="port" id="port" data-r="z"><img src="nicolas.webp" width="773" height="773" alt="Nicolás Castro Rodríguez, psicólogo clínico" loading="lazy"></div>
+  <div>
+    <h2 data-r>Nicolás Castro Rodríguez</h2>
+    <p class="lead" data-r>Psicólogo clínico, titulado en 2021. Desde marzo de 2025 atiende por telemedicina en ACHS Salud Santiago, con más de 2.000 atenciones acumuladas. Todas sus sesiones son por videollamada.</p>
+    <ul class="creds" data-r>
+      <li><i>2022</i><b>Diplomado en Neuropsicología</b><span>Pontificia Universidad Católica</span></li>
+      <li><i>2021</i><b>Licenciado y título de Psicólogo</b><span>Universidad de La Serena</span></li>
+      <li><i>2021</i><b>Curso de neuropsicología y cognición</b><span>Pontificia Universidad Católica</span></li>
+      <li><i>2021</i><b>Evaluación neuropsicológica de personas mayores</b><span>Pontificia Universidad Católica</span></li>
+    </ul>
+    <p class="note" data-r><b>Respaldo de innovación:</b> incubación IncubaUC (Centro de Innovación UC, 2023), Top 100 Desafío Emprendedor Banco de Chile y financiamiento CORFO Semilla Inicia. La tecnología es prueba de rigor; la atención es humana.</p>
+  </div>
+</div></section>
+
+<section class="med"><div class="wrap">
+  <div class="head" data-r style="margin-bottom:56px"><h2>Vas a ver tu avance en datos</h2><p class="lead">Casi ningún perfil lo ofrece: acá cada proceso se mide con instrumentos clínicos. No se promete un resultado, se observa el cambio sesión a sesión.</p></div>
+  <div class="chart" id="chart" role="img" aria-label="Ejemplo ilustrativo de puntajes ORS en ocho sesiones, de 16 a 29"><canvas id="cv"></canvas></div>
+  <div class="cap"><span id="cs">Bienestar según ORS (0 a 40), sesiones 1 a 8</span><span>Ejemplo ilustrativo, no es un caso real</span></div>
+  <dl class="tools" data-r><div><dt>ORS</dt><dd>Medida de resultado en todas las sesiones.</dd></div><div><dt>DASS-21</dt><dd>Evaluación de ansiedad, depresión y estrés.</dd></div><div><dt>8 sesiones</dt><dd>Protocolo breve estructurado con medición.</dd></div><div><dt>CIE-11</dt><dd>Codificación diagnóstica estándar.</dd></div></dl>
+</div></section>
+
+<section class="sec" id="test"><div class="wrap test">
+  <div class="head" data-r><h2>¿Cómo has estado esta última semana?</h2><p class="lead">Responde el DASS-21, el cuestionario que uso en consulta para estimar niveles de depresión, ansiedad y estrés. Toma unos 3 minutos.</p><p class="lead">Es gratis y anónimo: se calcula en tu navegador. No es un diagnóstico, es un punto de partida.</p></div>
+  <div class="quiz" data-r="z"><div class="card" id="card"></div></div>
+</div></section>
+
+<section class="sec" id="precios" style="padding-top:0"><div class="wrap">
+  <div class="head" data-r><h2>Valores claros, a la vista</h2><p class="lead">El precio es lo primero que necesitas saber. Pago con débito, crédito o transferencia, y boleta al instante.</p></div>
+  <div class="price">
+    <article class="star" id="star" data-r="z"><div><h3>Sesión individual</h3><p class="big">$35.000</p><p>CLP, 50 minutos</p></div><div><p style="margin-bottom:28px">Psicoterapia por videollamada. Agenda flexible y recordatorios para no perder la hora.</p><a class="btn luz" href="#agendar">Agendar <svg aria-hidden="true"><use href="#go"/></svg></a></div></article>
+    <ul class="rows" data-r style="--d:1">
+      <li><h3>Primera conversación</h3><div class="v">Gratis<span>20 minutos</span></div><p>Nos conocemos, me cuentas qué buscas y vemos si puedo ayudarte. Sin compromiso.</p><a class="txt" href="#agendar">Agendar</a></li>
+      <li><h3>Intervención breve</h3><div class="v">8 sesiones<span>con medición</span></div><p>Proceso estructurado con instrumentos de resultado. Valor del paquete a definir contigo.</p><a class="txt" href="#agendar">Consultar</a></li>
+      <li><h3>Evaluación neuropsicológica</h3><div class="v">$140.000<span>5 sesiones</span></div><p>Diagnóstico especializado de neurodivergencia: TDAH y autismo.</p><a class="txt" href="#agendar">Consultar</a></li>
+    </ul>
+  </div>
+  <article class="back2" data-r="z"><div><h3>Si ya te atendiste conmigo, retomar cuesta tan solo $10.000 la sesión</h3><p>Hora prioritaria en la agenda y continuidad de tu proceso: seguimos donde lo dejamos, con tu historia y tus mediciones.</p><p class="fine">Precio por sesión dentro del pack mensual de 3 sesiones ($30.000 en total). Las agendas cuando quieras, sin vencimiento. Válido para personas que ya tuvieron sesiones conmigo.</p></div>
+    <div class="side"><span><s>$35.000</s> por sesión</span><p class="big">$10.000</p><b>$30.000 el pack de 3</b><a class="btn osc" href="#agendar">Retomar mi proceso <svg aria-hidden="true"><use href="#go"/></svg></a></div></article>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap two"><h2 data-r>Qué no incluye esta atención</h2>
+  <div class="no" data-r><div><h3>Urgencias y crisis</h3><p>No es un servicio de urgencia. Ante riesgo vital, SAMU 131. Para prevención del suicidio, *4141.</p></div><div><h3>Recetas de fármacos</h3><p>Un psicólogo no prescribe. Si hace falta, se coordina derivación a psiquiatría.</p></div><div><h3>Atención presencial</h3><p>Por decisión de modelo, toda la atención es online: así se llega a todo Chile con la misma agenda.</p></div><div><h3>Peritajes o informes para tribunales</h3><p>No se realizan en esta línea de atención.</p></div></div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap two"><h2 data-r>Antes de agendar</h2>
+  <div class="faq" data-r>
+    <details open><summary>¿Cuánto cuesta y cuánto dura?</summary><p>La sesión individual cuesta $35.000 y dura 50 minutos. La primera conversación para conocernos es gratis y dura unos 20 minutos.</p></details>
+    <details><summary>¿Puedo pedir reembolso a mi isapre o Fonasa?</summary><p>Depende de tu previsión y de la verificación de registro como prestador. Escríbeme antes de agendar y te confirmo si aplica y qué documento necesitas.</p></details>
+    <details><summary>¿Cómo es la videollamada?</summary><p>Entras desde el navegador con el enlace que te llega al confirmar. No necesitas instalar ninguna aplicación.</p></details>
+    <details><summary>¿Es confidencial?</summary><p>Sí. Lo que conversamos está protegido por secreto profesional. El motivo de consulta no entra a ninguna herramienta de análisis.</p></details>
+    <details><summary>¿Qué pasa si necesito cancelar?</summary><p>Puedes reprogramar avisando con al menos 24 horas de anticipación, sin costo.</p></details>
+    <details><summary>¿Atiendes fuera de Chile?</summary><p>Sí, también a chilenos en el extranjero, por videollamada.</p></details>
+  </div>
+</div></section>
+
+<section class="fin" id="agendar">
+  <div class="scene" aria-hidden="true"><div class="orb"><div class="halo"></div><div class="sun"></div></div><div class="range" id="finr"><svg class="ridge r1" data-e="-60"><use href="#r1"/></svg><svg class="ridge r2" data-e="-30"><use href="#r2"/></svg><svg class="ridge r3" data-e="20"><use href="#r3"/></svg><svg class="ridge r4" data-e="70"><use href="#r4"/></svg></div></div>
+  <div class="wrap agenda">
+    <div data-r><h2>Reserva tu hora</h2><p class="lead">Muy pronto vas a poder elegir día y hora y pagar en el mismo paso, de forma segura con Webpay.</p>
+      <ul class="facts"><li><svg viewBox="0 0 24 24" height="22" aria-hidden="true"><use href="#clk"/></svg>Lunes a viernes, según disponibilidad</li><li><svg viewBox="0 0 24 24" height="22" aria-hidden="true"><use href="#pin"/></svg>Online, en todo Chile</li></ul></div>
+    <div data-r="z">
+      <div class="slot" id="slot" hidden></div>
+      <form class="form" id="form" novalidate>
+        <p class="aviso" id="aviso"><b>La agenda online está por abrir.</b> Este formulario es una vista previa y todavía no envía solicitudes.</p>
+        <label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" required></label>
+        <div class="pair"><label for="fe">Correo<input id="fe" name="correo" type="email" autocomplete="email" required></label><label for="ft">Teléfono<input id="ft" name="telefono" type="tel" autocomplete="tel" required></label></div>
+        <label for="fm">Motivo, en una línea<input id="fm" name="motivo" placeholder="Ej: ansiedad, estrés laboral, un cambio difícil"></label>
+        <button class="btn osc" type="submit">Solicitar hora</button><p id="ok" role="status" class="fine"></p>
       </form>
     </div>
   </div>
 </section>
 
-<!-- Footer -->
-<footer class="site">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <div class="brand" style="font-weight:700;font-size:1.2rem">Timing</div>
-        <p>Atención psicológica clínica online para adultos, en todo Chile. Psicólogo clínico Nicolás Castro Rodríguez.</p>
-        <p style="font-size:.82rem;color:#7E94A0">Si es una urgencia: SAMU 131 · Salud Responde 600 360 7777 (24 h).</p>
-      </div>
-      <div>
-        <h4>Sitio</h4>
-        <p><a href="#atencion">Atención online</a></p>
-        <p><a href="#quien">Quién te atiende</a></p>
-        <p><a href="#precios">Precios</a></p>
-        <p><a href="#agendar">Agendar</a></p>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <p><a href="#">Privacidad</a></p>
-        <p><a href="#">Consentimiento informado</a></p>
-        <p><a href="#">Términos</a></p>
-      </div>
-    </div>
-    <div class="foot-bottom">© 2026 Timing · Prototipo de diseño. Textos y valores de ejemplo, en revisión. Antes de publicar, un abogado revisa privacidad y consentimiento.</div>
-  </div>
-</footer>
-
-<a href="#agendar" class="btn btn-solid float-cta">Agendar una hora</a>
+<footer class="foot"><div class="wrap"><div class="cols">
+  <div><a class="brand full" href="#inicio" aria-label="Timing, volver al inicio"><svg viewBox="0 0 850 376" aria-hidden="true"><use href="#logo"/></svg></a><p style="margin-top:8px">Atención psicológica clínica online para adultos, en todo Chile. Psicólogo clínico Nicolás Castro Rodríguez.</p><p style="margin-top:14px">Si es una urgencia: SAMU 131, prevención del suicidio *4141, Salud Responde 600 360 7777.</p></div>
+  <div><h3>Sitio</h3><a href="#atencion">Atención online</a><a href="#quien">Quién te atiende</a><a href="#test">Autoevaluación</a><a href="#precios">Precios</a></div>
+  <div><h3>Legal</h3><p>Privacidad, consentimiento informado y términos: en preparación.</p></div>
+</div><p class="legal">© 2026 Timing. Sitio en preparación.</p></div></footer>
+</main>
+<a class="btn luz fab" id="fab" href="#agendar">Agendar una hora</a>
 
 <script>
-  var f = document.getElementById('bookForm');
-  f.addEventListener('submit', function(ev){
-    ev.preventDefault();
-    if (!f.checkValidity()) { f.reportValidity(); return; }
-    document.getElementById('bookOk').style.display = 'block';
-    f.querySelector('button[type=submit]').disabled = true;
-  });
-  document.querySelector('.menu-btn').addEventListener('click', function(){
-    document.getElementById('atencion').scrollIntoView();
-  });
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
-  // Aparición sutil al entrar en pantalla (respeta reduce-motion)
-  (function(){
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var items = document.querySelectorAll('.hero-visual, .center, .path, .step, .plan, .returning, .measure .m, .urgent, .bio-grid, .notoffer > div, details.faq, .book-grid > div');
-    if (reduce || !('IntersectionObserver' in window)) { return; }
-    items.forEach(function(el){ el.classList.add('reveal'); });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function(el){ io.observe(el); });
-  })();
+/* ---------- Conexiones por completar ----------
+   URL_AGENDA: URL de inserción (iframe) de Reservo o Agendapro. Al pegarla, la agenda con Webpay reemplaza al formulario. */
+const URL_AGENDA="";
+if(URL_AGENDA){const f=document.createElement('iframe');f.src=URL_AGENDA;f.loading='lazy';f.title='Agenda tu hora y paga con Webpay';$('#slot').append(f);$('#slot').hidden=false;$('#form').hidden=true}
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(!e.target.checkValidity())return e.target.reportValidity();$('#ok').textContent='Vista previa: tu solicitud no se envió ni se guardó. La agenda abre pronto.'});
 
-  // --- Autoevaluación DASS-21 (se calcula en el navegador; nada se envía) ---
-  (function(){
-    var form = document.getElementById('dassForm');
-    if (!form) return;
-    var items = [
-      {t:"Me costó mucho relajarme", s:"S"},
-      {t:"Me di cuenta de que tenía la boca seca", s:"A"},
-      {t:"No podía sentir ninguna emoción positiva", s:"D"},
-      {t:"Se me hizo difícil respirar (por ejemplo, respiración acelerada o falta de aire sin esfuerzo físico)", s:"A"},
-      {t:"Se me hizo difícil tomar la iniciativa para hacer cosas", s:"D"},
-      {t:"Reaccioné de forma exagerada ante las situaciones", s:"S"},
-      {t:"Sentí temblores (por ejemplo, en las manos)", s:"A"},
-      {t:"Sentí que estaba usando mucha energía nerviosa", s:"S"},
-      {t:"Me preocupó pasar por situaciones en las que pudiera entrar en pánico o hacer el ridículo", s:"A"},
-      {t:"Sentí que no tenía nada que esperar del futuro", s:"D"},
-      {t:"Me noté inquieto/a o agitado/a", s:"S"},
-      {t:"Se me hizo difícil relajarme", s:"S"},
-      {t:"Me sentí decaído/a y triste", s:"D"},
-      {t:"Fui intolerante con cualquier cosa que me impidiera seguir con lo que hacía", s:"S"},
-      {t:"Sentí que estaba a punto de entrar en pánico", s:"A"},
-      {t:"No fui capaz de entusiasmarme con nada", s:"D"},
-      {t:"Sentí que valía poco como persona", s:"D"},
-      {t:"Me sentí muy irritable", s:"S"},
-      {t:"Sentí los latidos de mi corazón sin haber hecho esfuerzo físico (palpitaciones)", s:"A"},
-      {t:"Sentí miedo sin una buena razón", s:"A"},
-      {t:"Sentí que la vida no tenía sentido", s:"D"}
-    ];
-    var opts = ["No","Un poco","Bastante","Mucho"];
-    var total = items.length;
-    var html = "";
-    items.forEach(function(it, i){
-      var n = i + 1;
-      html += '<div class="q"><p class="q-text"><span class="q-num">'+n+'.</span>'+it.t+'</p><div class="q-opts" role="radiogroup" aria-label="Pregunta '+n+'">';
-      for (var v = 0; v < 4; v++){
-        html += '<label><input type="radio" name="q'+n+'" value="'+v+'"><span>'+opts[v]+'</span></label>';
-      }
-      html += '</div></div>';
-    });
-    form.innerHTML = html;
+/* Menú */
+const top_=$('#top'),bur=$('#burger');
+const menu=o=>{top_.classList.toggle('menu',o);bur.setAttribute('aria-expanded',o);bur.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+bur.onclick=()=>menu(!top_.classList.contains('menu'));
+$('#links').addEventListener('click',()=>menu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
-    var progress = document.getElementById('dassProgress');
-    var err = document.getElementById('dassErr');
-    function answered(){ return form.querySelectorAll('input:checked').length; }
-    form.addEventListener('change', function(){
-      var a = answered();
-      progress.textContent = a + ' / ' + total + ' respondidas';
-      if (a === total && err) err.style.display = 'none';
-    });
+/* Dibujos en curvas de nivel, el mismo lenguaje del relieve */
+const mixc=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const rug=(x,s)=>{let v=0,a=.5,f=1;for(let i=0;i<5;i++){v+=a*(1-Math.abs(Math.sin(x*f*3.1+s*1.7+i*2.3)));f*=2.07;a*=.5}return v};
+{ /* Cerro por capas */
+  const blob=(cx,cy,rx,s)=>{let d='';for(let i=0;i<54;i++){const a=i/54*Math.PI*2,r=rx*(1+.09*Math.sin(3*a+s)+.06*Math.sin(5*a-s*1.6)+.03*Math.sin(9*a+s*2));d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*.44*Math.sin(a)).toFixed(1)}return d+'Z'};
+  let g='';const lay=(k,cx,cy,rx,s)=>{const t=k/16,p=blob(cx,cy-k*13,rx,s);g+=`<g class="lay" style="--k:${k}"><path d="${p}" transform="translate(0 9)" fill="${mixc('#0F2633','#4E86A4',t)}"/><path d="${p}" fill="${mixc('#1D4A62','#DCE9F0',t**1.25)}" stroke="${mixc('#4E86A4','#FFFFFF',t)}" stroke-width="1"/></g>`};
+  for(let k=0;k<6;k++)lay(k,205-k*2,300,196-k*17,.4+k*.12);
+  for(let k=6;k<12;k++)lay(k,282+(k-6)*2,296,58-(k-6)*10,2+k*.1);
+  for(let k=6;k<16;k++)lay(k,146+(k-6)*2.4,304,86-(k-6)*8.6,1+k*.11);
+  $('#cerro').innerHTML=`<svg viewBox="0 0 400 400"><defs><linearGradient id="sg" x2="0" y2="1"><stop stop-color="#DCE9F0"/><stop offset="1" stop-color="#8FBBD4"/></linearGradient></defs><circle cx="262" cy="118" r="66" fill="url(#sg)"/>${g}</svg>`;
+}
+{ /* Torres por pisos */
+  const p=(x,y,z)=>`${((x-y)*.866+200).toFixed(1)} ${((x+y)*.5-z+190).toFixed(1)}`;let g='';
+  [[0,0,70,70,190],[92,-6,56,56,96],[-6,92,56,56,130],[92,92,64,64,54]].forEach(([x,y,w,d,h],k)=>{
+    let f='';for(let z=11;z<h;z+=11)f+=`M${p(x,y+d,z)}L${p(x+w,y+d,z)}L${p(x+w,y,z)}`;
+    g+=`<g class="lay" style="--k:${[7,4,5,2][k]}"><path d="M${p(x,y+d,0)}L${p(x+w,y+d,0)}L${p(x+w,y+d,h)}L${p(x,y+d,h)}Z" fill="#2E6480"/><path d="M${p(x+w,y+d,0)}L${p(x+w,y,0)}L${p(x+w,y,h)}L${p(x+w,y+d,h)}Z" fill="#173849"/><path d="M${p(x,y,h)}L${p(x+w,y,h)}L${p(x+w,y+d,h)}L${p(x,y+d,h)}Z" fill="#BFD8E6"/><path d="${f}" fill="none" stroke="#8FBBD4" stroke-opacity=".55"/></g>`});
+  $('#torres').innerHTML=`<svg viewBox="60 -10 300 370">${g}</svg>`;
+}
+{ /* Lámina de quién atiende: el logo como relieve de líneas */
+  let g='';const n=30;for(let k=0;k<n;k++){const q=k/(n-1),y=262+q*q*150+q*90;let d='';for(let x=-10;x<=410;x+=5){const u=x/400,a=Math.exp(-(((u-.34)/.15)**2))*1.15+Math.exp(-(((u-.7)/.13)**2))*.82+.16;d+=(x>-10?'L':'M')+x+' '+(y-a*rug(u*1.5,k*.16)*170*Math.sin(Math.PI*(.18+q*.72))).toFixed(1)}
+    g+=`<path d="${d}V510H-10Z" fill="${mixc('#2F6480','#0F2633',q)}" stroke="${mixc('#BFD8E6','#4E86A4',q)}" stroke-width="${(1+q*.8).toFixed(2)}"/>`}
+  $('#port').insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="200" cy="196" r="156" fill="url(#sg)"/>${g}</svg>`);
+}
 
-    var cut = {
-      D: [[9,"Normal"],[13,"Leve"],[20,"Moderado"],[27,"Severo"],[999,"Extremadamente severo"]],
-      A: [[7,"Normal"],[9,"Leve"],[14,"Moderado"],[19,"Severo"],[999,"Extremadamente severo"]],
-      S: [[14,"Normal"],[18,"Leve"],[25,"Moderado"],[33,"Severo"],[999,"Extremadamente severo"]]
-    };
-    var colors = ["#3FA47E","#8FBBD4","#E0B457","#E08A4E","#D15A45"];
-    var names = { D:"Depresión", A:"Ansiedad", S:"Estrés" };
-    function sev(scale, score){
-      var c = cut[scale];
-      for (var i = 0; i < c.length; i++){ if (score <= c[i][0]) return { label:c[i][1], rank:i }; }
-      return { label:c[4][1], rank:4 };
-    }
+/* Gráfico ORS: el relieve se ordena hasta volverse la curva. La línea de adelante es el dato, las de atrás son paisaje */
+const ors=[16,18,17,21,24,23,27,29],lo=12,hi=32,Y=v=>100-(v-lo)/(hi-lo)*100,X=i=>2+i/(ors.length-1)*95;
+const chart=$('#chart'),cv=$('#cv');let cm=-1,ch=-1;
+chart.insertAdjacentHTML('beforeend',`<div class="cut" style="top:${Y(25)}%"><span>Punto de corte<i> en adultos</i>: 25</span></div>`+ors.map((v,i)=>`<div class="pt" style="left:${X(i)}%;top:${Y(v)}%;--n:${i}"><b>${v}</b></div>`).join(''));
+const pts=$$('.pt');
+const dato=u=>{const t=clamp((u*100-2)/95)*7,i=Math.min(6,Math.floor(t)),f=t-i,s=f*f*(3-2*f);return Y(ors[i]+(ors[i+1]-ors[i])*s)/100};
+const plot=m=>{
+  const W=chart.clientWidth,H=chart.clientHeight,r=Math.min(devicePixelRatio||1,2),T=H*.36;
+  if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*1.36*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*1.36*r)}
+  const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,T*r);c.clearRect(0,-T,W,H+T);c.lineJoin='round';
+  const n=20,st=Math.max(3,W/260);
+  for(let k=n;k>=0;k--){const q=k/n,path=new Path2D;
+    for(let x=0;x<=W+st;x+=st){const u=Math.min(1,x/W),g=rug(u*1.7+q*.35,q*4.2),cal=H*(.94-g*.62),dat=H*(dato(u)*(1-q*.4)+.62*q*.4-(g-.35)*q*.5);if(!k&&(u<.02||u>.9701))continue;path.lineTo(x,cal+(dat-cal)*m-q*H*.32)}
+    const s=new Path2D(path);s.lineTo(k?W+st:W*.97,H);s.lineTo(k?0:W*.02,H);s.closePath();
+    if(k)c.fillStyle='#11242F';else{const f=c.createLinearGradient(0,H*.1,0,H);f.addColorStop(0,'#3A7391');f.addColorStop(1,'#11242F');c.fillStyle=f}
+    c.fill(s);const g2=c.createLinearGradient(0,0,W,0),al=(.16+.5*(1-q)**1.6).toFixed(3);for(const[p,a]of[[0,0],[.14,al],[.86,al],[1,0]])g2.addColorStop(p,`rgba(143,187,212,${a})`);
+    c.strokeStyle=k?g2:'#BFD8E6';c.lineWidth=k?1.1:4;c.stroke(path)}
+  if(ch>=0){const x=W*X(ch)/100,b=c.createLinearGradient(0,-T,0,H);b.addColorStop(0,'rgba(191,216,230,0)');b.addColorStop(.6,'rgba(191,216,230,.9)');b.addColorStop(1,'rgba(191,216,230,0)');c.fillStyle=b;c.fillRect(x-1,-T,2,H+T)}
+};
+const chartAt=force=>{const r=chart.getBoundingClientRect(),h=innerHeight;if(r.top>h*1.2||r.bottom<-h*.2)return;const t=calm?1:clamp((h*.98-r.top)/(h*.5)),m=t*t*(3-2*t);if(m!==cm||force){cm=m;plot(m);chart.classList.toggle('in',m>.93)}};
+const CS=$('#cs').textContent,pick=i=>{if(i===ch)return;ch=i;chart.classList.toggle('h',i>=0);pts.forEach((p,k)=>p.classList.toggle('on',k===i));$('#cs').textContent=i<0?CS:`Sesión ${i+1}: ${ors[i]} de 40 en ORS`;chartAt(true)};
+chart.addEventListener('pointermove',e=>{const r=chart.getBoundingClientRect();pick(Math.round(clamp(((e.clientX-r.left)/r.width*100-2)/95)*7))});
+chart.addEventListener('pointerleave',()=>pick(-1));
 
-    document.getElementById('dassSubmit').addEventListener('click', function(){
-      if (answered() < total){
-        if (err){ err.style.display = 'block'; err.textContent = 'Te faltan ' + (total - answered()) + ' respuestas para ver un resultado completo.'; }
-        for (var n = 1; n <= total; n++){
-          if (!form.querySelector('input[name="q'+n+'"]:checked')){ form.querySelectorAll('.q')[n-1].scrollIntoView({ block:'center' }); break; }
-        }
-        return;
-      }
-      var sum = { D:0, A:0, S:0 }, it10 = 0, it21 = 0;
-      items.forEach(function(it, i){
-        var n = i + 1;
-        var val = parseInt(form.querySelector('input[name="q'+n+'"]:checked').value, 10);
-        sum[it.s] += val;
-        if (n === 10) it10 = val;
-        if (n === 21) it21 = val;
-      });
-      // En el DASS-21 cada subescala se multiplica por 2
-      var score = { D:sum.D*2, A:sum.A*2, S:sum.S*2 };
-      var sD = sev('D', score.D), sA = sev('A', score.A), sS = sev('S', score.S);
-      var maxRank = Math.max(sD.rank, sA.rank, sS.rank);
-      var crisis = maxRank >= 3 || it10 >= 2 || it21 >= 2;
+/* Entradas */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+$$('h2[data-r],[data-r]>h2').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--w:${i}">${w}</span>`).join(' ')});
+$$('[data-r]').forEach(e=>seen.observe(e));
+const links=$$('#links a'),nav=new IntersectionObserver(es=>es.forEach(e=>{const a=links.find(l=>l.hash==='#'+e.target.id);if(a)a.classList.toggle('on',e.isIntersecting)}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(l=>nav.observe($(l.hash)));
+const busy=new Set,fabO=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?busy.add(e.target):busy.delete(e.target));$('#fab').classList.toggle('on',!busy.size)});
+['#inicio','#test','#agendar'].forEach(s=>fabO.observe($(s)));
 
-      var rows = [['D',sD],['A',sA],['S',sS]].map(function(r){
-        var k = r[0], sv = r[1];
-        var pct = Math.min(100, Math.round(score[k] / 42 * 100));
-        return '<div class="res-row"><div class="top"><span class="nm">'+names[k]+'</span>'+
-               '<span class="sev" style="color:'+colors[sv.rank]+'">'+sv.label+' · '+score[k]+'</span></div>'+
-               '<div class="res-bar"><i data-w="'+pct+'" style="background:'+colors[sv.rank]+'"></i></div></div>';
-      }).join('');
+/* Profundidad: un solo ciclo mueve cámara, ventana, láminas, gráfico y el sol del logo */
+let tx=0,ty=0,mx=0,my=0;
+/* ---------- Mundo: relieve en tiempo real (WebGL2, sin librerías) ----------
+   Una sola cámara recorre toda la página: valle > mapa > amanecer. Si no hay WebGL2, queda la cordillera ilustrada. */
+const world=(()=>{
+  const cv=$('#world'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,failIfMajorPerformanceCaveat:true});
+  if(!gl)return null;
+  const PAL=`const vec3 NOCHE=vec3(.055,.133,.180),TINTA=vec3(.098,.231,.314),AZUL=vec3(.118,.275,.376),SENAL=vec3(.561,.733,.831),BRUMA=vec3(.749,.847,.902);
+vec3 hz(float d){return mix(vec3(.225,.425,.535),vec3(.52,.70,.80),d);}`;
+  const VS=`#version 300 es
+precision highp float;layout(location=0) in vec2 a;
+uniform vec3 uC;uniform vec4 uV;uniform float uT,uIn,uZ;out vec3 vP;out vec3 vN;out float vH;
+float ha(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+1.),f.x),f.y);}
+float H(vec2 p){float s=0.,m=.5,w=1.,d=abs(p.x-sin(p.y*.13)*1.3);vec2 q=p*.2+vec2(7.3,2.1);
+  for(int i=0;i<5;i++){float n=1.-abs(2.*no(q)-1.);n*=n;s+=m*n*w;w=clamp(n*1.7,0.,1.);q=mat2(1.6,1.2,-1.2,1.6)*q;m*=.5;}
+  return s*(.42+4.9*smoothstep(.5,7.5,d));}
+void main(){
+  vec2 p=vec2(a.x,a.y+uZ);float e=.09,h=H(p);
+  vH=h*uIn;vN=normalize(vec3((h-H(p+vec2(e,0)))*uIn,e,(h-H(p+vec2(0,e)))*uIn));
+  float y=vH*(1.+.03*sin(uT*.628));vP=vec3(p.x,y,p.y);
+  vec3 d=vP-uC;float s=sin(uV.x),c=cos(uV.x),f=d.z*c-d.y*s,u=d.y*c+d.z*s;
+  gl_Position=vec4(uV.y/uV.z*d.x+uV.w*f,uV.y*u,(f*60.05-6.)/59.95,f);
+}`;
+  const FS=`#version 300 es
+precision highp float;${PAL}
+in vec3 vP;in vec3 vN;in float vH;uniform vec3 uC;uniform vec2 uR,uPt;uniform float uT,uDim,uDawn,uIn,uLeft;out vec4 o;
+float ln(float f,float w){float g=fwidth(f);return (1.-smoothstep(w*.4,w*1.25,abs(fract(f-.5)-.5)/g))*(1.-smoothstep(.22,.62,g));}
+void main(){
+  float d=length(vP-uC);vec3 n=normalize(vN);
+  float l=max(dot(n,normalize(vec3(-.55,.5,.5))),0.),r=pow(1.-max(dot(n,normalize(uC-vP)),0.),3.);
+  vec3 c=mix(NOCHE*.72,mix(AZUL,vec3(.24,.47,.60),uDawn),l*.95)+SENAL*r*.10*(.4+l);
+  vec2 s=gl_FragCoord.xy/uR;float q=length((s-uPt)*vec2(uR.x/uR.y,1.)),lamp=exp(-q*q*16.);
+  float ph=fract(uT*.1),b=exp(-pow((d-ph*32.)/1.5,2.))*(1.-ph)*smoothstep(0.,.08,ph);
+  float quiet=mix(1.,smoothstep(.12,.62,s.x)*.85+.15,uLeft);
+  float a=ln(sqrt(vH)*16.,1.)*.36+ln(sqrt(vH)*3.2,1.35)*.5;
+  c=mix(c,mix(SENAL,BRUMA,clamp(vH*.35+lamp+b,0.,1.)),clamp(a*(.62*quiet+lamp*.9+b*1.1)*(1.-uDim*.55),0.,1.));
+  c+=SENAL*(b*.05+lamp*.035);
+  float fo=1.-exp(-pow(d*.05,2.)*1.35);
+  c=mix(c,hz(uDawn),fo);c=mix(c,NOCHE,uDim);
+  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)/170.;o=vec4(c,1.);
+}`;
+  const QS=`#version 300 es
+layout(location=0) in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+  const SK=`#version 300 es
+precision highp float;${PAL}
+uniform vec2 uR;uniform vec4 uSun;uniform float uT,uDim,uDawn,uIn,uHor;out vec4 o;
+float ha(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){
+  vec2 s=gl_FragCoord.xy/uR*2.-1.;float as=uR.x/uR.y,v=s.y-uHor;
+  vec3 top=mix(vec3(.050,.125,.170),vec3(.115,.285,.385),uDawn);
+  vec3 c=mix(hz(uDawn),mix(AZUL,vec3(.20,.42,.54),uDawn),smoothstep(-.05,.55,v));c=mix(c,top,smoothstep(.25,1.35,v));
+  vec2 p=(s-uSun.xy)*vec2(as,1.);float r=length(p)/uSun.z,px=2.6/(uR.y*uSun.z);
+  c+=SENAL*(.36*exp(-r*r*.42)+.14*exp(-r*.75));
+  float k=r*2.6-uT*.1,g=fwidth(k),rg=1.-smoothstep(.4,1.4,abs(fract(k-.5)-.5)/g);
+  c+=BRUMA*rg*.15*exp(-(r-1.)*.62)*step(1.,r);
+  vec2 w=gl_FragCoord.xy/uR.y*46.,i=floor(w);float h=ha(i);vec2 j=fract(w)-.5-(vec2(ha(i+7.),ha(i+13.))-.5)*.7;
+  c+=BRUMA*step(.93,h)*smoothstep(.075*(.5+h*.6),0.,length(j))*(.55+.45*sin(uT*.9+h*90.))*smoothstep(.45,1.1,v)*(1.-uDawn)*1.2;
+  vec3 sun=mix(SENAL,vec3(.86,.925,.957),smoothstep(-.75,.9,p.y/uSun.z));
+  c=mix(c,sun,1.-smoothstep(1.-px,1.+px,r));
+  c=mix(c,NOCHE,uDim);c+=(ha(gl_FragCoord.xy)-.5)/170.;o=vec4(c,1.);
+}`;
+  const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h))}
+    gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
+    const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
+  const T=prog(VS,FS),S=prog(QS,SK);if(!T||!S)return null;
+  /* Malla: rejilla fija que avanza por pasos con la cámara, para que las curvas no tiemblen */
+  const small=innerWidth<800,nx=small?150:250,nz=small?200:290,cell=small?.2:.14,back=small?30:52;
+  const va=gl.createVertexArray(),qa=gl.createVertexArray(),buf=(k,d)=>{gl.bindBuffer(k,gl.createBuffer());gl.bufferData(k,d,gl.STATIC_DRAW)};
+  const P=new Float32Array((nx+1)*(nz+1)*2),I=new Uint32Array(nx*nz*6);let o=0;
+  for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){P[o++]=(i-nx/2)*cell;P[o++]=(j-back)*cell}
+  o=0;for(let j=nz-1;j>=0;j--)for(let i=0;i<nx;i++){const a=j*(nx+1)+i,b=a+nx+1;I.set([a,b,a+1,a+1,b,b+1],o);o+=6}
+  gl.bindVertexArray(va);buf(gl.ARRAY_BUFFER,P);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);buf(gl.ELEMENT_ARRAY_BUFFER,I);
+  gl.bindVertexArray(qa);buf(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.DEPTH_TEST);
+  let dead=false;cv.addEventListener('webglcontextlost',()=>{dead=true;document.documentElement.classList.remove('gl')});
 
-      var head, lead;
-      if (crisis){
-        head = "Conviene mirar esto con alguien, pronto.";
-        lead = "Tus respuestas apuntan a un malestar importante esta última semana. Un cuestionario no es un diagnóstico, pero sí una señal clara para no dejarlo pasar.";
-      } else if (maxRank >= 1){
-        head = "Hay señales que vale la pena conversar.";
-        lead = "Tus respuestas muestran algún nivel de malestar. No define quién eres ni es un diagnóstico, pero es un buen punto de partida para trabajarlo con alguien.";
-      } else {
-        head = "No se ven señales marcadas esta semana.";
-        lead = "Tus respuestas no muestran un malestar significativo ahora. Si aun así algo te da vueltas, conversarlo temprano ayuda.";
-      }
+  /* Recorrido: [scroll, altura, inclinación, penumbra, amanecer, centro x, radio del sol, sol sobre horizonte, silencio a la izquierda] */
+  let keys=[],scale=Math.min(devicePixelRatio||1,small?1.6:1.5);
+  const plan=()=>{const h=innerHeight,w=innerWidth>=1000,at=s=>$(s).getBoundingClientRect().top+scrollY,ag=at('#agendar');
+    keys=[w?[0,1.05,-.145,0,0,.52,.47,.4,1]:[0,1.1,-.25,.05,0,.3,.3,-.17,1],
+      w?[h*.75,1.7,-.06,0,.12,.16,.40,.36,.3]:[h*.8,1.5,-.1,.1,.1,.25,.34,.2,.4],
+      [at('.trust')-h*.3,2.7,.1,.3,.1,0,.4,-.5,0],[at('.duo')-h*.4,5.4,.75,.66,0,0,.3,-.5,0],[at('#atencion')-h*.3,8,1.2,.74,0,0,.3,.3,0],
+      [at('#precios'),9,1.3,.76,0,0,.3,-.4,0],[at('#faq'),7.5,1.1,.74,.1,0,.3,-.4,0],[ag-h*.7,3.4,.42,.55,.5,w?-.5:0,.3,-.5,0],[ag-h*.3,2,.05,.2,.7,w?-.5:0,.3,w?-.36:-.6,0],
+      ...(w?[[ag+h*.04,1.25,-.17,0,.8,-.5,.3,.01,0]]:[[ag+h*.3,1.3,-.1,.1,.75,0,.36,-.6,0],[ag+h*.95,1.3,-.1,0,.85,0,.4,.1,0]])];
+    for(let i=1;i<keys.length;i++)keys[i][0]=Math.max(keys[i][0],keys[i-1][0]+1)};
+  const aim=y=>{if(y>=keys.at(-1)[0])return keys.at(-1).slice(1);let i=1;while(keys[i][0]<y)i++;const a=keys[i-1],b=keys[i];let t=clamp((y-a[0])/(b[0]-a[0]));t=t*t*(3-2*t);return a.slice(1).map((v,k)=>v+(b[k+1]-v)*t)};
+  let cur=null,cz=0,last=0,t0=0,slow=0,px=.7,py=.5;
+  const size=()=>{const w=Math.round(cv.clientWidth*scale),h=Math.round(cv.clientHeight*scale);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}};
+  const draw=(now,raf)=>{
+    if(dead)return;if(!t0){t0=now;last=now}
+    const dt=Math.min(1,(now-last)/1000);last=now;size();
+    const k=calm?1:1-Math.exp(-dt*7),y=scrollY,g=aim(y),z=calm?0:y/innerHeight*1.5+Math.min(y/innerHeight,.8)*3.2;
+    if(calm&&y<keys.at(-2)[0]){const f=keys[0].slice(1);f[2]=g[2];if(g[2]>.25)f[6]=-3;g.splice(0,g.length,...f)}
+    if(cur)cur=cur.map((v,i)=>v+(g[i]-v)*k),cz+=(z-cz)*k;else cur=g,cz=z;
+    px+=((mx+1)/2-px)*k;py+=((1-my)/2-py)*k;
+    const t=calm?3:(now-t0)/1000,intro=calm?1:1-Math.pow(1-clamp(t/2.6),4),Z=cz+(calm?0:t*.05);
+    const[alt,pit,dim,dawn,cx,sr,sy,left]=cur,F=2.1,as=cv.width/cv.height,X=Math.sin(Z*.13)*1.3+(calm?0:mx*.12),hor=F*Math.tan(pit);
+    const wide=innerWidth>=1000;
+    gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT);
+    if(hor<1.05){gl.disable(gl.DEPTH_TEST);gl.useProgram(S.p);gl.bindVertexArray(qa);const u=S.u;
+      gl.uniform2f(u.uR,cv.width,cv.height);gl.uniform4f(u.uSun,cx-mx*.012,hor+sy-(1-intro)*.5,sr,0);gl.uniform1f(u.uT,t);gl.uniform1f(u.uDim,dim);gl.uniform1f(u.uDawn,dawn);gl.uniform1f(u.uHor,hor);gl.uniform1f(u.uIn,intro);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST)}
+    else{gl.clearColor(.055,.133,.18,1);gl.clear(gl.COLOR_BUFFER_BIT)}
+    const u=T.u;gl.useProgram(T.p);gl.bindVertexArray(va);
+    gl.uniform3f(u.uC,X,alt+(calm?0:my*-.05),Z);gl.uniform4f(u.uV,pit,F,as,cx);gl.uniform1f(u.uZ,Math.floor(Z/cell)*cell);gl.uniform1f(u.uT,t);gl.uniform1f(u.uIn,intro);
+    gl.uniform2f(u.uR,cv.width,cv.height);gl.uniform2f(u.uPt,fine?px:-3,py);gl.uniform1f(u.uDim,dim);gl.uniform1f(u.uDawn,dawn);gl.uniform1f(u.uLeft,wide?left:0);
+    gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_INT,0);
+    /* Si el equipo se queda corto, baja la resolución antes que la fluidez */
+    if(raf>.024&&raf<.2)slow++;else slow=Math.max(0,slow-.5);if(slow>40&&scale>.75){scale*=.8;slow=0}
+  };
+  plan();new ResizeObserver(plan).observe(document.body);
+  document.documentElement.classList.add('gl');
+  return{draw,plan};
+})();
 
-      var crisisBox = crisis ? '<div class="crisis"><strong>Si estás en riesgo o sientes que no puedes más, no esperes.</strong> Llama a <strong>SAMU 131</strong> o a <strong>Salud Responde 600 360 7777</strong> (gratis, 24 horas). Y si quieres, agenda una hora para hablarlo.</div>' : '';
+const sheets=$$('.sheet'),win=$('#win'),stage=$('#stage'),copy=$('.hgrid>div'),fin=$('#agendar'),lsun=$('#lsun');
+const paint=()=>{
+  const y=scrollY,h=innerHeight;
+  top_.classList.toggle('stuck',y>40);chartAt();
+  lsun.setAttribute('cy',(129.76-70*clamp(y/(document.documentElement.scrollHeight-h))).toFixed(1));
+  if(calm)return;
+  if(y<h*2){win.style.setProperty('--mx',mx.toFixed(3));win.style.setProperty('--my',my.toFixed(3));
+    const pin=world&&innerWidth>=1000&&h>=640,t=pin?clamp(y/(h*.72)):0;
+    copy.style.transform=t?`translate3d(${-t*70}px,${-t*130}px,0)`:'';copy.style.opacity=t?clamp(1.15-t*1.5):'';copy.style.visibility=t>.8?'hidden':'';
+    stage.style.transform=t?`translate3d(${-t*t*24}vw,${-t*40}px,0) scale(${1+t*t*1.5})`:'';stage.style.opacity=t?clamp(1.9-t*2.1):''}
+  sheets.forEach((s,i)=>{const n=sheets[i+1];if(!n||getComputedStyle(s).position!=='sticky'){s.style.transform='';s.style.setProperty('--v',0);return}
+    const t=clamp(1-(n.offsetTop-s.offsetTop)/s.offsetHeight);s.style.transform=t?`perspective(1500px) translateZ(${-120*t}px) rotateX(${-9*t}deg)`:'';s.style.setProperty('--v',(.5*t).toFixed(3))});
+};
+let ly=-1,lt=0,n=0,still=0;
+const loop=now=>{
+  requestAnimationFrame(loop);const raf=(now-lt)/1000;lt=now;n++;
+  mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+  const y=scrollY,mv=y!==ly||Math.abs(tx-mx)+Math.abs(ty-my)>.003;ly=y;still=mv?0:still+1;
+  if(mv||n<4)paint();
+  /* Cielo a la vista: cada cuadro. Mapa en reposo: uno de cada tres */
+  if(world){const open=y<innerHeight*2||fin.getBoundingClientRect().top<innerHeight;if(open||still<70||n%3===0)world.draw(now,raf)}
+};
+if(calm){const once=()=>{paint();if(world)world.draw(performance.now(),0)};addEventListener('scroll',()=>requestAnimationFrame(once),{passive:true});addEventListener('resize',once);requestAnimationFrame(once)}
+else requestAnimationFrame(loop);
+addEventListener('resize',()=>{ly=-1;chartAt(true)});
+if(fine&&!calm){addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+  $('#star').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--px',e.clientX-r.left+'px');e.currentTarget.style.setProperty('--py',e.clientY-r.top+'px')})}
 
-      var out = '<div class="res-head"><h3>'+head+'</h3><p>'+lead+'</p></div>'+
-        '<div class="res-rows">'+rows+'</div>'+ crisisBox +
-        '<div class="res-cta"><a href="#agendar" class="btn btn-solid">Agendar primera conversación (gratis)</a>'+
-        '<button type="button" class="quiz-reset" id="dassReset">Volver a responder</button></div>'+
-        '<p class="res-note">DASS-21 (Lovibond &amp; Lovibond, 1995). Es un instrumento de tamizaje, no un diagnóstico. El resultado se calcula en tu navegador y no se guarda ni se envía a ningún lado.</p>';
-
-      var res = document.getElementById('dassResults');
-      res.innerHTML = out;
-      res.hidden = false;
-      document.getElementById('dassCard').hidden = true;
-      res.scrollIntoView({ block:'start' });
-      requestAnimationFrame(function(){
-        res.querySelectorAll('.res-bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
-      });
-      document.getElementById('dassReset').addEventListener('click', function(){
-        form.querySelectorAll('input:checked').forEach(function(x){ x.checked = false; });
-        progress.textContent = '0 / ' + total + ' respondidas';
-        res.hidden = true; res.innerHTML = '';
-        var card = document.getElementById('dassCard');
-        card.hidden = false;
-        card.scrollIntoView({ block:'start' });
-      });
-    });
-  })();
-
-  // --- Agendamiento con pago (Webpay) vía plataforma externa (Reservo) ---
-  (function(){
-    // CÓMO ACTIVARLO:
-    // 1) Crea tu cuenta en Reservo (reservo.cl), activa el pago con Webpay y exige "pago al reservar".
-    // 2) Copia la URL de inserción (iframe) de tu agenda y pégala entre las comillas de abajo.
-    //    Al hacerlo, la agenda reemplaza automáticamente al formulario de contacto.
-    var RESERVO_EMBED_URL = "";
-    if (!RESERVO_EMBED_URL) return; // Sin URL se mantiene el formulario de contacto como respaldo.
-    var slot = document.getElementById('bookEmbed');
-    var form = document.getElementById('bookForm');
-    if (!slot) return;
-    var ifr = document.createElement('iframe');
-    ifr.src = RESERVO_EMBED_URL;
-    ifr.loading = 'lazy';
-    ifr.title = 'Agenda tu hora y paga con Webpay';
-    slot.appendChild(ifr);
-    slot.hidden = false;
-    if (form) form.hidden = true;
-  })();
+/* DASS-21: se calcula en el navegador, nada se envía ni se guarda */
+const Q=[["Me costó mucho relajarme","S"],["Me di cuenta de que tenía la boca seca","A"],["No podía sentir ninguna emoción positiva","D"],["Se me hizo difícil respirar (por ejemplo, respiración acelerada o falta de aire sin esfuerzo físico)","A"],["Se me hizo difícil tomar la iniciativa para hacer cosas","D"],["Reaccioné de forma exagerada ante las situaciones","S"],["Sentí temblores (por ejemplo, en las manos)","A"],["Sentí que estaba usando mucha energía nerviosa","S"],["Me preocupó pasar por situaciones en las que pudiera entrar en pánico o hacer el ridículo","A"],["Sentí que no tenía nada que esperar del futuro","D"],["Me noté inquieto/a o agitado/a","S"],["Se me hizo difícil relajarme","S"],["Me sentí decaído/a y triste","D"],["Fui intolerante con cualquier cosa que me impidiera seguir con lo que hacía","S"],["Sentí que estaba a punto de entrar en pánico","A"],["No fui capaz de entusiasmarme con nada","D"],["Sentí que valía poco como persona","D"],["Me sentí muy irritable","S"],["Sentí los latidos de mi corazón sin haber hecho esfuerzo físico (palpitaciones)","A"],["Sentí miedo sin una buena razón","A"],["Sentí que la vida no tenía sentido","D"]];
+const O=["No me ocurrió","Me ocurrió un poco, o parte del tiempo","Me ocurrió bastante, o buena parte del tiempo","Me ocurrió mucho, o la mayor parte del tiempo"];
+const L=["Normal","Leve","Moderado","Severo","Extremadamente severo"],CUT={D:[9,13,20,27],A:[7,9,14,19],S:[14,18,25,33]},N={D:"Depresión",A:"Ansiedad",S:"Estrés"};
+const card=$('#card'),TELS=$('.tels').innerHTML;let ans=[],at=0,lock=false;
+const ask=(dir,focus)=>{
+  if(!$('.q',card))card.innerHTML=`<div class="prog"><div>${Q.map(()=>'<i></i>').join('')}</div><span></span></div><div class="q"></div><button class="prev" type="button">Anterior</button>`;
+  $$('.prog i',card).forEach((e,i)=>e.className=i<at?'d':i===at?'n':'');$('.prog span',card).textContent=`${at+1} de ${Q.length}`;
+  const q=$('.q',card);
+  q.innerHTML=`<h3 tabindex="-1" id="qt">${Q[at][0]}</h3><small>Durante la última semana</small><div class="opt" role="group" aria-labelledby="qt">${O.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${ans[at]===i}">${o}</button>`).join('')}</div>`;
+  $('.prev',card).disabled=!at;
+  if(dir&&!calm){q.className='q pre'+(dir<0?' back':'');q.offsetWidth;q.classList.add('go');q.classList.remove('pre')}else q.className='q';
+  if(focus)$('#qt').focus({preventScroll:true});
+};
+const step=d=>{lock=true;const q=$('.q',card),go=()=>{at+=d;lock=false;at<Q.length?ask(d,true):result()};if(calm)return go();q.className='q'+(d<0?' back':'')+' out';setTimeout(go,230)};
+const result=()=>{
+  const s={D:0,A:0,S:0};Q.forEach((q,i)=>s[q[1]]+=ans[i]*2);
+  const rk=k=>{const i=CUT[k].findIndex(c=>s[k]<=c);return i<0?4:i},r={D:rk('D'),A:rk('A'),S:rk('S')},mx_=Math.max(r.D,r.A,r.S);
+  const cr=mx_>=3||ans[9]>=2||ans[20]>=2;
+  const [h,p]=cr?["Conviene mirar esto con alguien, pronto.","Tus respuestas apuntan a un malestar importante esta última semana. Un cuestionario no es un diagnóstico, pero sí una señal clara para no dejarlo pasar."]:mx_?["Hay señales que vale la pena conversar.","Tus respuestas muestran algún nivel de malestar. No define quién eres ni es un diagnóstico, pero es un buen punto de partida para trabajarlo con alguien."]:["No se ven señales marcadas esta semana.","Tus respuestas no muestran un malestar significativo ahora. Si aun así algo te da vueltas, conversarlo temprano ayuda."];
+  card.innerHTML=`<div class="res"><h3 tabindex="-1">${h}</h3><p>${p}</p>${cr?`<div class="ay"><p><b>Si estás en riesgo o sientes que no puedes más, no esperes.</b> Llama ahora, hay alguien disponible.</p><div class="tels">${TELS}</div></div>`:''}<div class="lvl">${['D','A','S'].map(k=>`<div><b>${N[k]}</b><span>${L[r[k]]}, ${s[k]} de 42</span><u>${L.map((_,i)=>`<i class="${i<=r[k]?'f':''}" style="--n:${i}"></i>`).join('')}</u></div>`).join('')}</div><div class="ract"><a class="btn osc" href="#agendar">Agendar conversación gratis</a><button type="button" id="again">Volver a responder</button></div><p class="fine">DASS-21 (Lovibond y Lovibond, 1995). Es un instrumento de tamizaje, no un diagnóstico. El resultado se calcula en tu navegador y no se guarda ni se envía a ningún lado.</p></div>`;
+  $('.res h3',card).focus({preventScroll:true});const t=card.getBoundingClientRect().top;if(t<90||t>innerHeight*.5)scrollTo({top:scrollY+t-110,behavior:calm?'auto':'smooth'});
+};
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock)return;
+  if(b.dataset.v){ans[at]=+b.dataset.v;$$('.opt button',card).forEach(x=>x.setAttribute('aria-pressed',x===b));lock=true;setTimeout(()=>step(1),calm?0:240)}
+  else if(b.className==='prev')step(-1);else if(b.id==='again'){ans=[];at=0;card.innerHTML='';ask(0,true)}});
+ask();
+}
 </script>
 </body>
 </html>
